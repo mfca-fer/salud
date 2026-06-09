@@ -1,0 +1,6 @@
+# Ignorar absolutamente todo por defecto (protege PDFs y JPGs médicos privados)
+*
+
+# No ignorar el archivo de la página web ni el propio .gitignore
+!index.html
+!.gitignore

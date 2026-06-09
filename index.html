@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Control Pre-Quirúrgico - Milton Fernando Chitacapa</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-dark: #09090b;
+      --bg-card: #121217;
+      --bg-card-hover: #1a1a24;
+      --primary: #4f46e5; /* Morado */
+      --primary-glow: rgba(79, 70, 229, 0.15);
+      --secondary: #06b6d4; /* Azul */
+      --secondary-glow: rgba(6, 182, 212, 0.15);
+      --accent: #d946ef; /* Magenta/Rosa */
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border-color: #27272a;
+      --glow-purple: 0 0 20px rgba(168, 85, 247, 0.4);
+      --glow-blue: 0 0 20px rgba(6, 182, 212, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary) var(--bg-dark);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 50px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* GLASS HEADER */
+    header {
+      background: linear-gradient(135deg, rgba(18, 18, 23, 0.8) 0%, rgba(9, 9, 11, 0.9) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(79, 70, 229, 0.2) 0%, transparent 70%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -50%;
+      left: -20%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .header-content {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .patient-info h1 {
+      font-size: 1.8rem;
+      background: linear-gradient(to right, #fff, #a78bfa, #22d3ee);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    .patient-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .meta-tag {
+      background: rgba(39, 39, 42, 0.6);
+      border: 1px solid var(--border-color);
+      padding: 4px 10px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-tag strong {
+      color: var(--text-main);
+    }
+
+    .surgery-countdown {
+      background: rgba(79, 70, 229, 0.1);
+      border: 1px solid rgba(79, 70, 229, 0.3);
+      padding: 12px 20px;
+      border-radius: 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 220px;
+    }
+
+    .countdown-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .countdown-days {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--secondary);
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .date-today {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* NAVIGATION TABS */
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(18, 18, 23, 0.5);
+      border: 1px solid var(--border-color);
+      padding: 6px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 12px 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: 'Outfit', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .tab-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary) 0%, #312e81 100%);
+      box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+    }
+
+    .tab-btn.active svg {
+      stroke: var(--secondary);
+    }
+
+    /* TAB CONTENT WRAPPER */
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* CARD STRUCTURE */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      position: relative;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .card:hover {
+      border-color: #3f3f46;
+    }
+
+    .card-title-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(63, 63, 70, 0.4);
+      padding-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-title svg {
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    /* ALERT CARDS */
+    .alert-card {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, rgba(245, 158, 11, 0.05) 100%);
+      border: 1px dashed rgba(239, 68, 68, 0.4);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .alert-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .alert-body {
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    /* MEDICAMENTOS STYLING */
+    .med-day-simulator {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: rgba(18, 18, 23, 0.3);
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .day-selector-btn {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .day-selector-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+    }
+
+    .day-selector-btn.active {
+      background: rgba(6, 182, 212, 0.1);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .med-group {
+      margin-bottom: 24px;
+    }
+
+    .med-group-header {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--secondary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .med-group-header::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(6, 182, 212, 0.3), transparent);
+    }
+
+    .med-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .med-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .med-item {
+      background: rgba(24, 24, 27, 0.5);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      position: relative;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .med-item:hover {
+      background: var(--bg-card-hover);
+      border-color: #3f3f46;
+    }
+
+    .med-checkbox-container {
+      display: flex;
+      align-items: flex-start;
+      margin-top: 2px;
+    }
+
+    .med-checkbox {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--border-color);
+      border-radius: 6px;
+      outline: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .med-checkbox:checked {
+      background-color: var(--success);
+      border-color: var(--success);
+    }
+
+    .med-checkbox:checked::after {
+      content: '✓';
+      color: #fff;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .med-info {
+      flex: 1;
+    }
+
+    .med-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 2px;
+      transition: all 0.3s;
+    }
+
+    .med-item.checked .med-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .med-dose {
+      font-size: 0.85rem;
+      color: var(--secondary);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .med-item.checked .med-dose {
+      color: var(--text-muted);
+    }
+
+    .med-instruction {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .med-source {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(39, 39, 42, 0.8);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+
+    .med-item.suspended {
+      opacity: 0.4;
+      pointer-events: none;
+      border: 1px solid var(--danger);
+      background: rgba(239, 68, 68, 0.02);
+    }
+
+    .med-item.suspended::after {
+      content: 'SUSPENDIDO EL DOMINGO 14';
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.7);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--danger);
+      font-weight: bold;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+
+    /* DIETA PRE QUIRURGICA STYLING */
+    .diet-header-block {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(79, 70, 229, 0.05) 100%);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .diet-day-toggle {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .diet-toggle-btn {
+      flex: 1;
+      background: rgba(18, 18, 23, 0.6);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+    }
+
+    .diet-toggle-btn.active {
+      background: linear-gradient(135deg, var(--secondary) 0%, #164e63 100%);
+      border-color: var(--secondary);
+      color: white;
+      box-shadow: 0 4px 15px rgba(6, 182, 212, 0.2);
+    }
+
+    .diet-timeline {
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .diet-timeline::before {
+      content: '';
+      position: absolute;
+      top: 5px;
+      left: 4px;
+      bottom: 5px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--secondary), var(--primary));
+    }
+
+    .diet-time-item {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .diet-time-item::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: -20px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--secondary);
+      border: 2px solid var(--bg-card);
+      box-shadow: 0 0 10px var(--secondary);
+    }
+
+    .diet-time-hour {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 4px;
+    }
+
+    .diet-time-card {
+      background: rgba(24, 24, 27, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+
+    .diet-time-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .diet-time-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .diet-time-desc strong {
+      color: var(--text-main);
+    }
+
+    .diet-rule-box {
+      border-left: 3px solid var(--primary);
+      background: rgba(79, 70, 229, 0.05);
+      padding: 10px 14px;
+      margin-top: 10px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.85rem;
+    }
+
+    /* WATER TRACKER */
+    .water-tracker {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.07) 0%, rgba(9, 9, 11, 0.5) 100%);
+      border: 1px solid rgba(6, 182, 212, 0.2);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .water-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .water-title {
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--secondary);
+    }
+
+    .water-counter {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: white;
+    }
+
+    .water-progress-bar {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 5px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-color);
+    }
+
+    .water-progress-fill {
+      height: 100%;
+      background: linear-gradient(to right, #0891b2, #22d3ee);
+      width: 0%;
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 10px var(--secondary);
+    }
+
+    .water-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 4px 0;
+    }
+
+    .glass-btn {
+      width: 44px;
+      height: 48px;
+      background: rgba(18, 18, 23, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.2s;
+    }
+
+    .glass-btn svg {
+      fill: none;
+      stroke: var(--text-muted);
+      stroke-width: 2;
+      transition: all 0.2s;
+    }
+
+    .glass-btn:hover {
+      border-color: var(--secondary);
+    }
+
+    .glass-btn.active {
+      background: rgba(6, 182, 212, 0.15);
+      border-color: var(--secondary);
+    }
+
+    .glass-btn.active svg {
+      fill: #06b6d4;
+      stroke: #22d3ee;
+    }
+
+    /* EXAMEN LIST STYLING */
+    .exam-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .exam-nav::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .exam-nav::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 2px;
+    }
+
+    .exam-nav-btn {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-family: 'Outfit', sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .exam-nav-btn.active {
+      background: rgba(79, 70, 229, 0.15);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .exam-section {
+      display: none;
+    }
+
+    .exam-section.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    /* INBODY STYLING */
+    .inbody-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 600px) {
+      .inbody-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .inbody-card {
+      background: rgba(24, 24, 27, 0.5);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .inbody-val {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: white;
+      font-family: 'Outfit', sans-serif;
+      margin: 4px 0;
+    }
+
+    .inbody-val.high {
+      color: var(--danger);
+      text-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
+    }
+
+    .inbody-lbl {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .inbody-ref {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* LAB TABLES */
+    .table-container {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: rgba(18, 18, 23, 0.4);
+    }
+
+    .lab-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    .lab-table th {
+      background: rgba(24, 24, 27, 0.8);
+      color: var(--text-main);
+      padding: 12px 16px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .lab-table td {
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(39, 39, 42, 0.4);
+    }
+
+    .lab-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge.badge-normal {
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .badge.badge-high {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      animation: pulse-border 2s infinite;
+    }
+
+    .badge.badge-low {
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--warning);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+
+    @keyframes pulse-border {
+      0% { border-color: rgba(239, 68, 68, 0.2); }
+      50% { border-color: rgba(239, 68, 68, 0.6); }
+      100% { border-color: rgba(239, 68, 68, 0.2); }
+    }
+
+    /* CARDIO/ECO/ENDO SECTIONS */
+    .finding-block {
+      background: rgba(24, 24, 27, 0.4);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .finding-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .finding-title svg {
+      color: var(--primary);
+    }
+
+    .finding-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .conclusion-box {
+      background: rgba(79, 70, 229, 0.05);
+      border: 1px solid rgba(79, 70, 229, 0.2);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .conclusion-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .cardio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .cardio-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* GENERAL STYLING FOR LISTS */
+    ul {
+      list-style-position: inside;
+      padding-left: 10px;
+    }
+
+    li {
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    li strong {
+      color: var(--text-main);
+    }
+
+    .prohibited-card {
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      background: rgba(239, 68, 68, 0.02);
+    }
+    
+    .prohibited-title {
+      color: var(--danger);
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding-top: 30px;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- DASHBOARD HEADER -->
+    <header>
+      <div class="header-content">
+        <div class="patient-info">
+          <h1>Milton Fernando Chitacapa A.</h1>
+          <p style="color: var(--secondary); font-size: 0.9rem; font-weight: 500; font-family: 'Outfit', sans-serif;">Procedimiento: Cirugía (Quirófano)</p>
+          <div class="patient-meta">
+            <div class="meta-tag">Edad: <strong>35 años</strong></div>
+            <div class="meta-tag">Peso: <strong>110.0 kg</strong></div>
+            <div class="meta-tag">Altura: <strong>1.68 m</strong></div>
+            <div class="meta-tag">IMC: <strong>39.0 (Obesidad III)</strong></div>
+          </div>
+        </div>
+        <div class="surgery-countdown">
+          <span class="countdown-title">Preparación Pre-Op</span>
+          <span class="countdown-days" id="countdownText">Cargando estado...</span>
+          <span class="date-today" id="currentDateText"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- TAB NAVIGATION -->
+    <nav class="tabs-nav">
+      <button class="tab-btn active" onclick="switchTab('medicamentos', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+        Medicamentos
+      </button>
+      <button class="tab-btn" onclick="switchTab('dieta', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Dieta
+      </button>
+      <button class="tab-btn" onclick="switchTab('examenes', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
+        Exámenes
+      </button>
+    </nav>
+
+    <!-- ============================================== -->
+    <!-- TAB: MEDICAMENTOS                              -->
+    <!-- ============================================== -->
+    <div id="medicamentos" class="tab-content active">
+      
+      <!-- Domingo Warning banner -->
+      <div class="alert-card" id="domingoMedAlert" style="display: none;">
+        <div class="alert-header">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          ⚠️ ATENCIÓN: DOMINGO 14 DE JUNIO
+        </div>
+        <div class="alert-body">
+          <p><strong>Suspensión de Suplementos:</strong> Hoy debes suspender todos los suplementos (Biotina, Omega, Vitamina C, Ácido fólico, etc.). Solo mantén la medicación indicada específicamente por tus especialistas o comunícate con tu doctor si tienes dudas con la toma de Rumodo.</p>
+          <p style="margin-top: 8px; font-weight: bold; color: var(--danger)">Ayuno total desde las 22:00 (10:00 PM).</p>
+        </div>
+      </div>
+
+      <!-- Med day switcher simulation -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <span style="font-size: 0.85rem; color: var(--text-muted)">Filtrar cronograma para:</span>
+        <div class="med-day-simulator">
+          <button class="day-selector-btn active" id="btnMedNormal" onclick="setMedDayMode('normal')">Día Normal (10 al 13 Jun)</button>
+          <button class="day-selector-btn" id="btnMedDomingo" onclick="setMedDayMode('domingo')">Domingo 14 de Junio</button>
+        </div>
+      </div>
+
+      <!-- MEDICAMENTOS MAÑANA -->
+      <div class="med-group">
+        <h3 class="med-group-header">Mañana</h3>
+        <div class="med-list">
+          <!-- Biotina -->
+          <div class="med-item" onclick="toggleMedCheckbox('med_biotina_am')" data-supplement="true" id="card_med_biotina_am">
+            <div class="med-checkbox-container">
+              <input type="checkbox" class="med-checkbox" id="med_biotina_am" onclick="event.stopPropagation(); saveMedState('med_biotina_am')">
+            </div>
+            <div class="med-info">
+              <div class="med-name">Biotina + Calcio + Magnesio + Zinc</div>
+              <div class="med-dose">Toma: 08:00 AM</div>
+              <div class="med-instruction">Tomar 1 dosis / tableta.</div>
+            </div>
+            <span class="med-source">Cirujano</span>
+          </div>
+
+          <!-- Ácido Fólico -->
+          <div class="med-item" onclick="toggleMedCheckbox('med_folico_am')" data-supplement="true" id="card_med_folico_am">
+            <div class="med-checkbox-container">
+              <input type="checkbox" class="med-checkbox" id="med_folico_am" onclick="event.stopPropagation(); saveMedState('med_folico_am')">
+            </div>
+            <div class="med-info">
+              <div class="med-name">Ácido Fólico 5 mg</div>
+              <div class="med-dose">Toma: 08:00 AM</div>
+              <div class="med-instruction">Tomar 1 tableta para preparación celular.</div>
+            </div>
+            <span class="med-source">Cirujano</span>
+          </div>
+
+          <!-- Omega Suplemento -->
+          <div class="med-item" onclick="toggleMedCheckbox('med_omega_am')" data-supplement="true" id="card_med_omega_am">
+            <div class="med-checkbox-container">
+              <input type="checkbox" class="med-checkbox" id="med_omega_am" onclick="event.stopPropagation(); saveMedState('med_omega_am')">
+            </div>
+            <div class="med-info">
+              <div class="med-name">Omega (Suplemento)</div>
+              <div class="med-dose">Toma: 09:00 AM</div>
+              <div class="med-instruction">Tomar 1 cápsula.</div>
+            </div>
+            <span class="med-source">Cirujano</span>
+          </div>
+
+          <!-- Vitamina C -->
+          <div class="med-item" onclick="toggleMedCheckbox('med_vitc_am')" data-supplement="true" id="card_med_vitc_am">
+            <div class="med-checkbox-container">
+              <input type="checkbox" class="med-checkbox" id="med_vitc_am" onclick="event.stopPropagation(); saveMedState('med_vitc_am')">
+            </div>
+            <div class="med-info">
+              <div class="med-name">Vitamina C en Polvo</div>
+              <div class="med-dose">Toma: 10:00 AM</div>
+              <div class="med-instruction">1 cucharadita disuelta en un vaso de agua.</div>
+            </div>
+            <span class="med-source">Cirujano</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEDICAMENTOS TARDE -->
+      <div class="med-group">
+        <h3 class="med-group-header">Tarde</h3>
+        <div class="med-list">
+          <!-- Omacor -->
+          <div class="med-item" onclick="toggleMedCheckbox('med_omacor')" data-supplement="true" id="card_med_omacor">
+            <div class="med-checkbox-container">
+              <input type="checkbox" class="med-checkbox" id="med_omacor" onclick="event.stopPropagation(); saveMedState('med_omacor')">
+            </div>
+            <div class="med-info">
+              <div class="med-name">Omacor (Omega-3 Concentrado)</div>
+              <div class="med-dose">Toma: Luego del Almuerzo</div>
+              <div class="med-instruction">Tomar 1 cápsula (recetado para control de dislipidemia).</div>
+            </div>
+            <span class="med-source">Cardióloga</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEDICAMENTOS NOCHE -->
+      <div class="med-group">
+        <h3 class="med-group-header">Noche</h3>
+        <div class="med-list">
+          <!-- Biotina PM -->
+          <div class="med-item" onclick="toggleMedCheckbox('med_biotina_pm')" data-supplement="true" id="card_med_biotina_pm">
+            <div class="med-checkbox-container">
+              <input type="checkbox" class="med-checkbox" id="med_biotina_pm" onclick="event.stopPropagation(); saveMedState('med_biotina_pm')">
+            </div>
+            <div class="med-info">
+              <div class="med-name">Biotina + Calcio + Magnesio + Zinc</div>
+              <div class="med-dose">Toma: 08:00 PM</div>
+              <div class="med-instruction">Tomar 1 dosis / tableta.</div>
+            </div>
+            <span class="med-source">Cirujano</span>
+          </div>
+
+          <!-- Ácido Fólico PM -->
+          <div class="med-item" onclick="toggleMedCheckbox('med_folico_pm')" data-supplement="true" id="card_med_folico_pm">
+            <div class="med-checkbox-container">
+              <input type="checkbox" class="med-checkbox" id="med_folico_pm" onclick="event.stopPropagation(); saveMedState('med_folico_pm')">
+            </div>
+            <div class="med-info">
+              <div class="med-name">Ácido Fólico 5 mg</div>
+              <div class="med-dose">Toma: 08:00 PM</div>
+              <div class="med-instruction">Tomar 1 tableta.</div>
+            </div>
+            <span class="med-source">Cirujano</span>
+          </div>
+
+          <!-- Rumodo -->
+          <div class="med-item" onclick="toggleMedCheckbox('med_rumodo')" data-supplement="false" id="card_med_rumodo">
+            <div class="med-checkbox-container">
+              <input type="checkbox" class="med-checkbox" id="med_rumodo" onclick="event.stopPropagation(); saveMedState('med_rumodo')">
+            </div>
+            <div class="med-info">
+              <div class="med-name">Rumodo 20/10 mg (Rosuvastatina/Ezetimiba)</div>
+              <div class="med-dose">Toma: 09:00 PM</div>
+              <div class="med-instruction">Tomar 1 comprimido (Estatina introducida para dislipidemia mixta).</div>
+            </div>
+            <span class="med-source">Cardióloga</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUPLEMENTOS / PAUTAS ESPECIALES -->
+      <div class="med-group">
+        <h3 class="med-group-header">Suplementos Periódicos y Deporte</h3>
+        <div class="med-list">
+          <!-- Bari Isilate Protein -->
+          <div class="med-item" onclick="toggleMedCheckbox('med_proteina')" data-supplement="true" id="card_med_proteina">
+            <div class="med-checkbox-container">
+              <input type="checkbox" class="med-checkbox" id="med_proteina" onclick="event.stopPropagation(); saveMedState('med_proteina')">
+            </div>
+            <div class="med-info">
+              <div class="med-name">Bari Isilate Protein</div>
+              <div class="med-dose">Toma: Durante la caminata diaria</div>
+              <div class="med-instruction">Mezclar 2 medidas en 1 vaso y medio de agua. Tomar de a sorbos.</div>
+            </div>
+            <span class="med-source">Cirujano</span>
+          </div>
+
+          <!-- Aquilea -->
+          <div class="med-item" onclick="toggleMedCheckbox('med_aquilea')" data-supplement="true" id="card_med_aquilea">
+            <div class="med-checkbox-container">
+              <input type="checkbox" class="med-checkbox" id="med_aquilea" onclick="event.stopPropagation(); saveMedState('med_aquilea')">
+            </div>
+            <div class="med-info">
+              <div class="med-name">Aquilea</div>
+              <div class="med-dose">Toma: Durante el ejercicio</div>
+              <div class="med-instruction">Mezclar 1 medida con la proteína Bari Isilate.</div>
+            </div>
+            <span class="med-source">Cirujano</span>
+          </div>
+
+          <!-- Hidroferol -->
+          <div class="med-item" onclick="toggleMedCheckbox('med_hidroferol')" data-supplement="true" id="card_med_hidroferol">
+            <div class="med-checkbox-container">
+              <input type="checkbox" class="med-checkbox" id="med_hidroferol" onclick="event.stopPropagation(); saveMedState('med_hidroferol')">
+            </div>
+            <div class="med-info">
+              <div class="med-name">Hidroferol 0.2166 mg</div>
+              <div class="med-dose">Frecuencia: Semanal</div>
+              <div class="med-instruction">Tomar 1 cápsula cada semana por 3 meses (luego 1 cada 15 días). Reposición por déficit de Vitamina D.</div>
+            </div>
+            <span class="med-source">Cirujano</span>
+          </div>
+
+          <!-- Keutral -->
+          <div class="med-item" onclick="toggleMedCheckbox('med_keutral')" data-supplement="true" id="card_med_keutral">
+            <div class="med-checkbox-container">
+              <input type="checkbox" class="med-checkbox" id="med_keutral" onclick="event.stopPropagation(); saveMedState('med_keutral')">
+            </div>
+            <div class="med-info">
+              <div class="med-name">Keutral 10.000 UI (Ampollas)</div>
+              <div class="med-dose">Frecuencia: Cada 3 semanas</div>
+              <div class="med-instruction">Inyectar 1 ampolla intramuscular (recetado para déficit de Vitamina D).</div>
+            </div>
+            <span class="med-source">Cirujano</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- TAB: DIETA                                     -->
+    <!-- ============================================== -->
+    <div id="dieta" class="tab-content">
+      
+      <!-- Water tracker card -->
+      <div class="water-tracker">
+        <div class="water-header">
+          <div class="water-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-11-7-11S5 10.7 5 15a7 7 0 0 0 7 7z"/></svg>
+            Meta de Hidratación: 2 a 3 Litros Diarios
+          </div>
+          <div class="water-counter" id="waterCounter">0 / 10 Vasos</div>
+        </div>
+        <div class="water-progress-bar">
+          <div class="water-progress-fill" id="waterProgress"></div>
+        </div>
+        <div class="water-grid">
+          <button class="glass-btn" onclick="toggleWaterGlass(1)" id="glass_1"><svg width="14" height="16" viewBox="0 0 24 24"><path d="M18 2H6L4 22h16L18 2Z"/></svg>1</button>
+          <button class="glass-btn" onclick="toggleWaterGlass(2)" id="glass_2"><svg width="14" height="16" viewBox="0 0 24 24"><path d="M18 2H6L4 22h16L18 2Z"/></svg>2</button>
+          <button class="glass-btn" onclick="toggleWaterGlass(3)" id="glass_3"><svg width="14" height="16" viewBox="0 0 24 24"><path d="M18 2H6L4 22h16L18 2Z"/></svg>3</button>
+          <button class="glass-btn" onclick="toggleWaterGlass(4)" id="glass_4"><svg width="14" height="16" viewBox="0 0 24 24"><path d="M18 2H6L4 22h16L18 2Z"/></svg>4</button>
+          <button class="glass-btn" onclick="toggleWaterGlass(5)" id="glass_5"><svg width="14" height="16" viewBox="0 0 24 24"><path d="M18 2H6L4 22h16L18 2Z"/></svg>5</button>
+          <button class="glass-btn" onclick="toggleWaterGlass(6)" id="glass_6"><svg width="14" height="16" viewBox="0 0 24 24"><path d="M18 2H6L4 22h16L18 2Z"/></svg>6</button>
+          <button class="glass-btn" onclick="toggleWaterGlass(7)" id="glass_7"><svg width="14" height="16" viewBox="0 0 24 24"><path d="M18 2H6L4 22h16L18 2Z"/></svg>7</button>
+          <button class="glass-btn" onclick="toggleWaterGlass(8)" id="glass_8"><svg width="14" height="16" viewBox="0 0 24 24"><path d="M18 2H6L4 22h16L18 2Z"/></svg>8</button>
+          <button class="glass-btn" onclick="toggleWaterGlass(9)" id="glass_9"><svg width="14" height="16" viewBox="0 0 24 24"><path d="M18 2H6L4 22h16L18 2Z"/></svg>9</button>
+          <button class="glass-btn" onclick="toggleWaterGlass(10)" id="glass_10"><svg width="14" height="16" viewBox="0 0 24 24"><path d="M18 2H6L4 22h16L18 2Z"/></svg>10</button>
+        </div>
+        <p style="font-size:0.75rem; color: var(--text-muted); margin-top:8px; text-align:center;">Cada vaso equivale a aprox. 250ml. Evita tomar líquidos muy rápido (toma a sorbos).</p>
+      </div>
+
+      <!-- Toggle diet phase -->
+      <div class="diet-day-toggle">
+        <button class="diet-toggle-btn active" id="btnDietNormal" onclick="setDietDayMode('normal')">
+          Cronograma Semanal (Miércoles 10 - Sábado 13)
+        </button>
+        <button class="diet-toggle-btn" id="btnDietDomingo" onclick="setDietDayMode('domingo')">
+          ⚠️ Último Día: Domingo 14 de Junio
+        </button>
+      </div>
+
+      <!-- DIETA NORMAL CONTENT -->
+      <div id="dietNormalContent">
+        <div class="diet-header-block">
+          <h3 style="color: var(--secondary); margin-bottom: 6px; font-family:'Outfit';">Cronograma Diario Pre-Operatorio</h3>
+          <p style="font-size:0.9rem; color: var(--text-main);">Fase de líquidos claros para reducir tamaño hepático (esteatosis grado II) y limpiar tracto digestivo antes de la cirugía.</p>
+        </div>
+
+        <div class="diet-timeline">
+          <!-- Desayuno -->
+          <div class="diet-time-item">
+            <div class="diet-time-hour">07:30 AM</div>
+            <div class="diet-time-card">
+              <div class="diet-time-title">Desayuno Líquido</div>
+              <div class="diet-time-desc">
+                <ul>
+                  <li><strong>Infusión caliente:</strong> 1 taza de café suave (o descafeinado) o agüita de manzanilla, hierbaluisa o té. Endulzado <em>solo con stevia o splenda en gotas</em>.</li>
+                  <li><strong>Lácteo líquido:</strong> 1 vaso de yogurt natural, dietético o light (totalmente líquido, <strong>sin trozos</strong> de frutas ni cereales).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Colación mañana -->
+          <div class="diet-time-item">
+            <div class="diet-time-hour">10:30 AM</div>
+            <div class="diet-time-card">
+              <div class="diet-time-title">Media Mañana (Colación)</div>
+              <div class="diet-time-desc">
+                <ul>
+                  <li><strong>Gelatina Light:</strong> 1 taza de gelatina light (sin azúcar) o un helado de hielo (tipo "bolo" de agua) casero hecho con jugo natural filtrado o edulcorante.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Almuerzo -->
+          <div class="diet-time-item">
+            <div class="diet-time-hour">13:30 PM</div>
+            <div class="diet-time-card">
+              <div class="diet-time-title">Almuerzo Nutritivo Filtrado</div>
+              <div class="diet-time-desc">
+                <p><strong>Caldo transparente:</strong> 1 o 2 tazas.</p>
+                <div class="diet-rule-box">
+                  <strong>Preparación:</strong> Hierve huesos de pollo, carne o pescado con cebolla, ajo, cilantro, apio y un poco de sal (bajo en sodio).
+                  <br><strong style="color: var(--danger)">Regla de oro:</strong> Ciérnelo/colalo perfectamente antes de tomar. <strong>Solo te tomas el agua</strong> con sabor. No puede pasar ni un solo pedazo sólido de fibra o grasa.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Colación tarde -->
+          <div class="diet-time-item">
+            <div class="diet-time-hour">16:30 PM</div>
+            <div class="diet-time-card">
+              <div class="diet-time-title">Media Tarde (Colación)</div>
+              <div class="diet-time-desc">
+                <ul>
+                  <li><strong>Jugo transparente:</strong> 1 vaso de jugo de manzana, arándanos o uvas. Si lo licúas tú mismo, ciérnelo muy bien para eliminar toda la pulpa. También puedes tomar suero oral.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Merienda -->
+          <div class="diet-time-item">
+            <div class="diet-time-hour">19:30 PM</div>
+            <div class="diet-time-card">
+              <div class="diet-time-title">Merienda / Cena</div>
+              <div class="diet-time-desc">
+                <ul>
+                  <li><strong>Opción Caliente:</strong> 1 o 2 tazas de caldo transparente (igual que en el almuerzo).</li>
+                  <li><strong>Opción Dulce:</strong> 1 vaso de yogurt dietético líquido (si prefieres algo dulce).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIETA DOMINGO CONTENT -->
+      <div id="dietDomingoContent" style="display: none;">
+        <div class="alert-card" style="border-color: var(--danger); background: rgba(239, 68, 68, 0.05); margin-bottom: 20px;">
+          <div class="alert-header" style="color: var(--danger);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            INDICACIONES CRÍTICAS DE AYUNO Y MEDIDAS (DOMINGO 14 JUNIO)
+          </div>
+          <div class="alert-body" style="font-size: 0.95rem;">
+            <ol style="margin-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+              <li><strong>Horario de alimentación:</strong> Sigue exactamente el mismo cronograma de líquidos claros (07:30, 10:30, 13:30, 16:30, 19:30).</li>
+              <li><strong style="color: var(--warning)">Suspensión de Suplementos:</strong> ¡Hoy no tomes biotina, omega, vitamina C, ácido fólico ni otros suplementos!</li>
+              <li><strong style="color: var(--danger); font-size:1.1rem; text-decoration: underline;">AYUNO TOTAL DESDE LAS 22:00:</strong> A partir de las 10:00 PM del domingo, queda estrictamente prohibido comer o tomar cualquier cosa (ni siquiera agua). Estómago totalmente vacío para ingresar a quirófano.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prohibiciones -->
+      <div class="card prohibited-card">
+        <div class="card-title-container">
+          <div class="card-title prohibited-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            Alimentos Estrictamente Prohibidos
+          </div>
+        </div>
+        <div style="font-size: 0.85rem; color: var(--text-muted)">
+          <ul style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <li>🚫 Bebidas deportivas comerciales con azúcar (Gatorade, Powerade, etc.)</li>
+            <li>🚫 Bebidas gaseosas o agua con gas</li>
+            <li>🚫 Jugos espesos con pulpa o batidos</li>
+            <li>🚫 Lácteos enteros o yogures con frutas/cereales</li>
+            <li>🚫 Alimentos sólidos de cualquier tipo</li>
+            <li>🚫 Edulcorantes calóricos o azúcar común</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- TAB: EXAMENES                                  -->
+    <!-- ============================================== -->
+    <div id="examenes" class="tab-content">
+      
+      <!-- Sub-navigation for exams -->
+      <div class="exam-nav">
+        <button class="exam-nav-btn active" onclick="switchExamSection('exam_lab', this)">Laboratorio Clínico</button>
+        <button class="exam-nav-btn" onclick="switchExamSection('exam_cardio', this)">Valoración Cardiológica</button>
+        <button class="exam-nav-btn" onclick="switchExamSection('exam_inbody', this)">InBody & Composición</button>
+        <button class="exam-nav-btn" onclick="switchExamSection('exam_eco_endo', this)">Ecografía & Endoscopia</button>
+      </div>
+
+      <!-- EXAM SECTION: LAB -->
+      <div id="exam_lab" class="exam-section active">
+        <div class="card">
+          <div class="card-title-container">
+            <div class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              Análisis Clínico de Sangre - 03/06/2026
+            </div>
+            <span style="font-size: 0.75rem; color: var(--text-muted)">Laboratorio: MultiGenLab</span>
+          </div>
+
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">Se presentan los resultados de tu biometría y bioquímica sanguínea. Las alertas rojas corresponden a valores fuera de rango que se tomarán en cuenta para tu cirugía.</p>
+
+          <h4 style="font-size: 0.95rem; color: var(--secondary); margin: 12px 0 6px 0;">Hematología</h4>
+          <div class="table-container" style="margin-bottom: 20px;">
+            <table class="lab-table">
+              <thead>
+                <tr>
+                  <th>Examen</th>
+                  <th>Resultado</th>
+                  <th>Unidad</th>
+                  <th>V. Referencia</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Hematocrito</td>
+                  <td><strong>53.0</strong></td>
+                  <td>%</td>
+                  <td>40 - 50</td>
+                  <td><span class="badge badge-high">↑ Alto</span></td>
+                </tr>
+                <tr>
+                  <td>Hemoglobina</td>
+                  <td>17.3</td>
+                  <td>g/dL</td>
+                  <td>13 - 17.5</td>
+                  <td><span class="badge badge-normal">Normal</span></td>
+                </tr>
+                <tr>
+                  <td>Glóbulos Rojos</td>
+                  <td>6.36</td>
+                  <td>10^6/µL</td>
+                  <td>4.3 - 6.5</td>
+                  <td><span class="badge badge-normal">Normal</span></td>
+                </tr>
+                <tr>
+                  <td>Glóbulos Blancos</td>
+                  <td>8.77</td>
+                  <td>10³/µL</td>
+                  <td>3.5 - 9.5</td>
+                  <td><span class="badge badge-normal">Normal</span></td>
+                </tr>
+                <tr>
+                  <td>Plaquetas</td>
+                  <td>285</td>
+                  <td>10³/µL</td>
+                  <td>150 - 450</td>
+                  <td><span class="badge badge-normal">Normal</span></td>
+                </tr>
+                <tr>
+                  <td>Monocitos (%)</td>
+                  <td><strong>2.7</strong></td>
+                  <td>%</td>
+                  <td>4 - 11</td>
+                  <td><span class="badge badge-low">↓ Bajo</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 style="font-size: 0.95rem; color: var(--secondary); margin: 12px 0 6px 0;">Bioquímica Sanguínea (Metabólica)</h4>
+          <div class="table-container" style="margin-bottom: 20px;">
+            <table class="lab-table">
+              <thead>
+                <tr>
+                  <th>Examen</th>
+                  <th>Resultado</th>
+                  <th>Unidad</th>
+                  <th>V. Referencia</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>HOMA IR (Resistencia a Insulina)</td>
+                  <td><strong>4.64</strong></td>
+                  <td>-</td>
+                  <td>&lt; 1.96 (Normal)</td>
+                  <td><span class="badge badge-high">↑ Resistencia (>3.0)</span></td>
+                </tr>
+                <tr>
+                  <td>Insulina Basal</td>
+                  <td>20.61</td>
+                  <td>uUI/mL</td>
+                  <td>2.5 - 25.0</td>
+                  <td><span class="badge badge-normal">Normal (Alto)</span></td>
+                </tr>
+                <tr>
+                  <td>Glucosa</td>
+                  <td>91.25</td>
+                  <td>mg/dL</td>
+                  <td>70 - 110</td>
+                  <td><span class="badge badge-normal">Normal</span></td>
+                </tr>
+                <tr>
+                  <td>Hemoglobina Glicosilada (HbA1c)</td>
+                  <td>6.0</td>
+                  <td>%</td>
+                  <td>4 - 6</td>
+                  <td><span class="badge badge-normal">Límite Superior</span></td>
+                </tr>
+                <tr>
+                  <td>Colesterol Total</td>
+                  <td><strong>259.51</strong></td>
+                  <td>mg/dL</td>
+                  <td>0 - 200</td>
+                  <td><span class="badge badge-high">↑ Alto</span></td>
+                </tr>
+                <tr>
+                  <td>Triglicéridos</td>
+                  <td><strong>230.57</strong></td>
+                  <td>mg/dL</td>
+                  <td>0 - 150</td>
+                  <td><span class="badge badge-high">↑ Alto</span></td>
+                </tr>
+                <tr>
+                  <td>Colesterol LDL (Malo)</td>
+                  <td><strong>169.03</strong></td>
+                  <td>mg/dL</td>
+                  <td>0 - 100</td>
+                  <td><span class="badge badge-high">↑ Alto</span></td>
+                </tr>
+                <tr>
+                  <td>Colesterol HDL (Bueno)</td>
+                  <td>44.37</td>
+                  <td>mg/dL</td>
+                  <td>&gt; 55</td>
+                  <td><span class="badge badge-low">Riesgo Moderado</span></td>
+                </tr>
+                <tr>
+                  <td>Ácido Úrico</td>
+                  <td><strong>7.26</strong></td>
+                  <td>mg/dL</td>
+                  <td>3.5 - 7.2</td>
+                  <td><span class="badge badge-high">↑ Alto</span></td>
+                </tr>
+                <tr>
+                  <td>TGP/ALT (Enzima Hepática)</td>
+                  <td><strong>45.13</strong></td>
+                  <td>U/L</td>
+                  <td>10 - 40</td>
+                  <td><span class="badge badge-high">↑ Alto</span></td>
+                </tr>
+                <tr>
+                  <td>Gamma GT (Enzima Hepática)</td>
+                  <td><strong>84.29</strong></td>
+                  <td>U/L</td>
+                  <td>10 - 50</td>
+                  <td><span class="badge badge-high">↑ Alto</span></td>
+                </tr>
+                <tr>
+                  <td>Vitamina D 25 Hidroxi</td>
+                  <td><strong>22.15</strong></td>
+                  <td>ng/mL</td>
+                  <td>30 - 100</td>
+                  <td><span class="badge badge-low">↓ Insuficiencia</span></td>
+                </tr>
+                <tr>
+                  <td>Hierro</td>
+                  <td>131.11</td>
+                  <td>ug/dL</td>
+                  <td>35 - 193</td>
+                  <td><span class="badge badge-normal">Normal</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 style="font-size: 0.95rem; color: var(--secondary); margin: 12px 0 6px 0;">Coagulación y Función Renal</h4>
+          <div class="table-container">
+            <table class="lab-table">
+              <thead>
+                <tr>
+                  <th>Examen</th>
+                  <th>Resultado</th>
+                  <th>Unidad</th>
+                  <th>V. Referencia</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Tiempo de Protrombina (TP)</td>
+                  <td>12.3</td>
+                  <td>seg.</td>
+                  <td>11 - 14</td>
+                  <td><span class="badge badge-normal">Normal</span></td>
+                </tr>
+                <tr>
+                  <td>INR</td>
+                  <td>1.0</td>
+                  <td>-</td>
+                  <td>1.0 - 1.2</td>
+                  <td><span class="badge badge-normal">Normal</span></td>
+                </tr>
+                <tr>
+                  <td>Tiempos de Tromboplastina (TTP)</td>
+                  <td>25.8</td>
+                  <td>seg.</td>
+                  <td>20 - 40</td>
+                  <td><span class="badge badge-normal">Normal</span></td>
+                </tr>
+                <tr>
+                  <td>Urea</td>
+                  <td>26.21</td>
+                  <td>mg/dL</td>
+                  <td>10 - 50</td>
+                  <td><span class="badge badge-normal">Normal</span></td>
+                </tr>
+                <tr>
+                  <td>Creatinina</td>
+                  <td>0.94</td>
+                  <td>mg/dL</td>
+                  <td>0.3 - 1.4</td>
+                  <td><span class="badge badge-normal">Normal</span></td>
+                </tr>
+                <tr>
+                  <td>Filtración Glomerular (CKD-EPI)</td>
+                  <td>121.3</td>
+                  <td>mL/min/1.73m²</td>
+                  <td>&gt; 90</td>
+                  <td><span class="badge badge-normal">Normal</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXAM SECTION: CARDIO -->
+      <div id="exam_cardio" class="exam-section">
+        <div class="card">
+          <div class="card-title-container">
+            <div class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              Valoración Cardiológica Prequirúrgica - 08/06/2026
+            </div>
+            <span style="font-size: 0.75rem; color: var(--text-muted)">Cardióloga: Dra. Erika Peralta</span>
+          </div>
+
+          <div class="cardio-grid">
+            <div class="finding-block">
+              <div class="finding-title">🩺 Diagnósticos Principales</div>
+              <div class="finding-desc">
+                <ul>
+                  <li><strong>Obesidad Grado II</strong></li>
+                  <li><strong>Dislipidemia Mixta</strong> (Colesterol y Triglicéridos elevados, bajo tratamiento con estatinas: Rumodo).</li>
+                  <li><strong>Resistencia a la Insulina</strong> (Homa-IR 4.64).</li>
+                  <li><strong>Déficit de Vitamina D</strong> (ya en reposición).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="finding-block">
+              <div class="finding-title">⚡ Clasificación de Riesgo Quirúrgico</div>
+              <div class="finding-desc">
+                <ul>
+                  <li><strong>Escala Lee Goldman:</strong> Clase I (Riesgo bajo)</li>
+                  <li><strong>Escala Detsky:</strong> Clase I (Riesgo bajo)</li>
+                  <li><strong>ASA (Anestesia):</strong> Clase II</li>
+                  <li><span style="color:var(--success); font-weight:bold;">Estado: Sin contraindicación cardiovascular para la cirugía.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="finding-block" style="margin-top: 12px;">
+            <div class="finding-title">📊 Electrocardiograma (EKG)</div>
+            <div class="finding-desc">
+              <p>Frecuencia Cardíaca: <strong>68 LPM</strong> | Presión Arterial: <strong>120/70 mmHg</strong> | Saturación O₂: <strong>94%</strong></p>
+              <p style="margin-top: 4px;"><strong>Parámetros EKG:</strong> P: 90ms | PR: 160ms | QRS: 85ms | QTc: 420ms. Ritmo sinusal, variación fisiológica de la frecuencia cardíaca, eje preservado a 60°, sin alteración de la repolarización ventricular, criterios de sobrecarga auricular.</p>
+            </div>
+          </div>
+
+          <div class="conclusion-box">
+            <div class="conclusion-title">📋 Sugerencias Cardiológicas para Quirófano e Intrahospitalario</div>
+            <div class="finding-desc">
+              <ul>
+                <li>Monitorización continua intraoperatoria de la función cardiovascular.</li>
+                <li>Mantener saturación de oxígeno (SO₂) mayor que 90%.</li>
+                <li><strong>Medicamento post-quirúrgico obligatorio:</strong> Uso de <strong>Clexane 40mg subcutáneo cada 12 horas</strong> iniciado luego del procedimiento (para prevenir trombosis).</li>
+                <li>Hidratación rigurosa pre, trans y post operatoria.</li>
+                <li>Deambulación temprana post operatoria (caminar lo antes posible después de la cirugía).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXAM SECTION: INBODY -->
+      <div id="exam_inbody" class="exam-section">
+        <div class="card">
+          <div class="card-title-container">
+            <div class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              Composición Corporal InBody - 01/06/2026
+            </div>
+            <span style="font-size: 0.75rem; color: var(--text-muted)">InBody 370S</span>
+          </div>
+
+          <div class="inbody-grid">
+            <div class="inbody-card">
+              <div class="inbody-val high">110.0 kg</div>
+              <div class="inbody-lbl">Peso Corporal</div>
+              <div class="inbody-ref">Rango Ref: 52.8 - 71.4 kg</div>
+            </div>
+            <div class="inbody-card">
+              <div class="inbody-val" style="color:var(--secondary)">37.4 kg</div>
+              <div class="inbody-lbl">Masa Músculo Esquelético</div>
+              <div class="inbody-ref">Rango Ref: 26.5 - 32.3 kg</div>
+            </div>
+            <div class="inbody-card">
+              <div class="inbody-val high">44.7 kg</div>
+              <div class="inbody-lbl">Masa Grasa Corporal</div>
+              <div class="inbody-ref">Rango Ref: 7.5 - 14.9 kg</div>
+            </div>
+            <div class="inbody-card">
+              <div class="inbody-val high">39.0</div>
+              <div class="inbody-lbl">Índice de Masa Corporal (IMC)</div>
+              <div class="inbody-ref">Obesidad Extrema / Mórbida</div>
+            </div>
+            <div class="inbody-card">
+              <div class="inbody-val high">40.6%</div>
+              <div class="inbody-lbl">Porcentaje Grasa Corporal</div>
+              <div class="inbody-ref">Límite recomendado &lt; 20%</div>
+            </div>
+            <div class="inbody-card">
+              <div class="inbody-val high">Nivel 20</div>
+              <div class="inbody-lbl">Nivel de Grasa Visceral</div>
+              <div class="inbody-ref">Límite normal: &lt; 10</div>
+            </div>
+          </div>
+
+          <div class="finding-block">
+            <div class="finding-title">📊 Análisis de Grasa Segmental (Grasa Acumulada)</div>
+            <div class="finding-desc">
+              <ul>
+                <li><strong>Brazo Derecho:</strong> 4.1 kg (726.0% de lo normal) - <span style="color: var(--danger)">Exceso Alto</span></li>
+                <li><strong>Brazo Izquierdo:</strong> 4.2 kg (752.6% de lo normal) - <span style="color: var(--danger)">Exceso Alto</span></li>
+                <li><strong>Tronco (Abdomen/Espalda):</strong> 22.9 kg (581.8% de lo normal) - <span style="color: var(--danger)">Exceso Alto</span></li>
+                <li><strong>Pierna Derecha:</strong> 6.0 kg (373.9% de lo normal) - <span style="color: var(--danger)">Exceso Alto</span></li>
+                <li><strong>Pierna Izquierda:</strong> 5.9 kg (368.6% de lo normal) - <span style="color: var(--danger)">Exceso Alto</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXAM SECTION: ECO/ENDO -->
+      <div id="exam_eco_endo" class="exam-section">
+        <!-- Ecografía -->
+        <div class="card">
+          <div class="card-title-container">
+            <div class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              Ecografía Abdominal y de Pelvis - 03/06/2026
+            </div>
+            <span style="font-size: 0.75rem; color: var(--text-muted)">Clínica: IDI Imagen</span>
+          </div>
+
+          <div class="finding-block">
+            <div class="finding-title">🔬 Hallazgos Ecográficos</div>
+            <div class="finding-desc">
+              <ul>
+                <li><strong>Hígado:</strong> Ecogenicidad del parénquima incrementada de forma difusa relacionada con esteatosis. Tamaño y morfología normales. No hay lesiones focales.</li>
+                <li><strong>Vesícula Biliar:</strong> Distendida, pared fina. Se observan <strong>múltiples pólipos vesiculares</strong> sin vascularización. Los mayores miden <strong>15.5 x 5.8 x 8.7 mm</strong>, 4.5 mm y 4.1 mm.</li>
+                <li><strong>Bazo y Páncreas:</strong> Características ecográficas normales. Volumen del bazo es de 77.9 cc.</li>
+                <li><strong>Riñones y Aorta:</strong> Localización y morfología normal. Sin cálculos ni hidronefrosis detectables. Sin líquido libre en cavidad abdominal.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="conclusion-box" style="border-color: var(--warning); background: rgba(245, 158, 11, 0.05);">
+            <div class="conclusion-title" style="color: var(--warning)">📋 Conclusiones Ecográficas</div>
+            <div class="finding-desc">
+              <ol style="margin-left: 20px;">
+                <li><strong>Esteatosis Hepática Grado II (Moderado)</strong> (Hígado graso moderado, que requiere la dieta líquida pre-quirúrgica para reducir volumen hepático).</li>
+                <li><strong>Pólipos Vesiculares Múltiples</strong> (el mayor mide 15.5 mm).</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Endoscopia -->
+        <div class="card">
+          <div class="card-title-container">
+            <div class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M12 2v20"/></svg>
+              Endoscopia Diagnóstica Alta - 02/06/2026
+            </div>
+            <span style="font-size: 0.75rem; color: var(--text-muted)">Clínica: METAMED Centro de Cirugía</span>
+          </div>
+
+          <div class="finding-block">
+            <div class="finding-title">🔍 Hallazgos Endoscópicos</div>
+            <div class="finding-desc">
+              <ul>
+                <li><strong>Esófago:</strong> Forma y distensibilidad normales. Sin lesiones. Línea Z a 36 cm y pinzamiento diafragmático a 37 cm.</li>
+                <li><strong>Estómago:</strong> Pliegues gástricos engrosados que se aplanan con la insuflación. Mucosa de fondo con <strong>eritema</strong>. Unión cardio-hiatal HILL II. Mucosa de antro delgada con vasos submucosos visibles. Píloro normal.</li>
+                <li><strong>Duodeno:</strong> Mucosa normal en bulbo y segunda porción. Papila mayor pequeña habitual (Haraldsson Tipo 2).</li>
+                <li><strong>Biopsia:</strong> Sí se tomó biopsia durante el procedimiento para análisis histopatológico.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="conclusion-box">
+            <div class="conclusion-title">📋 Diagnóstico de Endoscopia</div>
+            <div class="finding-desc">
+              <p><strong>1. GASTROPATÍA ERITEMATOSA EROSIVA</strong> (Inflamación de la mucosa del estómago con enrojecimiento y erosión, tratada preventivamente o a considerar en la reconstrucción gástrica).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>Control de Salud Milton Fernando Chitacapa. Creado para seguimiento pre-quirúrgico.</p>
+      <p style="margin-top: 4px; color: rgba(255,255,255,0.1)">Diseñado con tecnología local del navegador (localStorage).</p>
+    </footer>
+
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // System simulated date (starts June 9th as per local metadata)
+    // The pre-op diet starts June 10th and ends June 14th. Surgery is June 15th.
+    const PREOP_START = new Date("2026-06-10T00:00:00");
+    const PREOP_END = new Date("2026-06-14T23:59:59");
+    const SURGERY_DATE = new Date("2026-06-15T08:00:00");
+
+    let currentDayMode = 'normal'; // 'normal' (10-13) or 'domingo' (14)
+
+    window.onload = function() {
+      updateHeaderStatus();
+      loadMedStates();
+      loadWaterState();
+      
+      // Auto-set simulator based on actual date
+      const today = new Date();
+      // For testing, let's look at the current year/month/day
+      if (today.getMonth() === 5 && today.getDate() === 14 && today.getFullYear() === 2026) {
+        setDietDayMode('domingo');
+        setMedDayMode('domingo');
+      } else {
+        setDietDayMode('normal');
+        setMedDayMode('normal');
+      }
+    };
+
+    function updateHeaderStatus() {
+      const today = new Date();
+      // Format current date
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      document.getElementById('currentDateText').innerText = "Hoy: " + today.toLocaleDateString('es-EC', options);
+
+      const diffTime = SURGERY_DATE - today;
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+      let statusMsg = "";
+      if (diffDays > 5) {
+        statusMsg = `Faltan ${diffDays} días para la cirugía`;
+      } else if (diffDays > 1) {
+        statusMsg = `Día ${6 - diffDays} de dieta (Faltan ${diffDays} días)`;
+      } else if (diffDays === 1) {
+        statusMsg = "¡Mañana es la cirugía! (Ayuno total hoy desde las 22:00)";
+      } else if (diffDays === 0) {
+        statusMsg = "DÍA DE LA CIRUGÍA";
+      } else {
+        statusMsg = "Post-quirúrgico";
+      }
+      document.getElementById('countdownText').innerText = statusMsg;
+    }
+
+    // TAB SWITCHER
+    function switchTab(tabId, btnElement) {
+      // Hide all contents
+      const contents = document.getElementsByClassName('tab-content');
+      for (let content of contents) {
+        content.classList.remove('active');
+      }
+
+      // Remove active class from buttons
+      const buttons = document.getElementsByClassName('tab-btn');
+      for (let btn of buttons) {
+        btn.classList.remove('active');
+      }
+
+      // Show selected tab content
+      document.getElementById(tabId).classList.add('active');
+      btnElement.classList.add('active');
+    }
+
+    // EXAM SUB-TAB SWITCHER
+    function switchExamSection(sectionId, btnElement) {
+      const sections = document.getElementsByClassName('exam-section');
+      for (let section of sections) {
+        section.classList.remove('active');
+      }
+
+      const buttons = btnElement.parentElement.getElementsByClassName('exam-nav-btn');
+      for (let btn of buttons) {
+        btn.classList.remove('active');
+      }
+
+      document.getElementById(sectionId).classList.add('active');
+      btnElement.classList.add('active');
+    }
+
+    // MEDICAMENTOS LOGIC
+    function toggleMedCheckbox(medId) {
+      const checkbox = document.getElementById(medId);
+      checkbox.checked = !checkbox.checked;
+      saveMedState(medId);
+    }
+
+    function saveMedState(medId) {
+      const checkbox = document.getElementById(medId);
+      const card = document.getElementById('card_' + medId);
+      
+      if (checkbox.checked) {
+        card.classList.add('checked');
+      } else {
+        card.classList.remove('checked');
+      }
+
+      // Save to localStorage with date key (e.g. med_biotina_am_2026-06-09)
+      const dateKey = getTodayDateKey();
+      localStorage.setItem(medId + '_' + dateKey, checkbox.checked ? '1' : '0');
+    }
+
+    function loadMedStates() {
+      const dateKey = getTodayDateKey();
+      const medIds = [
+        'med_biotina_am', 'med_folico_am', 'med_omega_am', 'med_vitc_am',
+        'med_omacor', 'med_biotina_pm', 'med_folico_pm', 'med_rumodo',
+        'med_proteina', 'med_aquilea', 'med_hidroferol', 'med_keutral'
+      ];
+
+      for (let medId of medIds) {
+        const checkbox = document.getElementById(medId);
+        const card = document.getElementById('card_' + medId);
+        const saved = localStorage.getItem(medId + '_' + dateKey);
+
+        if (saved === '1') {
+          checkbox.checked = true;
+          card.classList.add('checked');
+        } else {
+          checkbox.checked = false;
+          card.classList.remove('checked');
+        }
+      }
+    }
+
+    function setMedDayMode(mode) {
+      // Update buttons
+      document.getElementById('btnMedNormal').classList.toggle('active', mode === 'normal');
+      document.getElementById('btnMedDomingo').classList.toggle('active', mode === 'domingo');
+
+      // Show/Hide warning banner
+      document.getElementById('domingoMedAlert').style.display = mode === 'domingo' ? 'block' : 'none';
+
+      // Lock/Unlock supplements
+      const supplements = document.querySelectorAll('[data-supplement="true"]');
+      for (let item of supplements) {
+        if (mode === 'domingo') {
+          item.classList.add('suspended');
+          const checkbox = item.querySelector('.med-checkbox');
+          if (checkbox) checkbox.checked = false;
+        } else {
+          item.classList.remove('suspended');
+          // Reload their actual state
+          const medId = item.id.replace('card_', '');
+          const dateKey = getTodayDateKey();
+          const saved = localStorage.getItem(medId + '_' + dateKey);
+          const checkbox = document.getElementById(medId);
+          if (checkbox) {
+            checkbox.checked = saved === '1';
+            item.classList.toggle('checked', saved === '1');
+          }
+        }
+      }
+    }
+
+    // DIETA LOGIC
+    function setDietDayMode(mode) {
+      document.getElementById('btnDietNormal').classList.toggle('active', mode === 'normal');
+      document.getElementById('btnDietDomingo').classList.toggle('active', mode === 'domingo');
+
+      document.getElementById('dietNormalContent').style.display = mode === 'normal' ? 'block' : 'none';
+      document.getElementById('dietDomingoContent').style.display = mode === 'domingo' ? 'block' : 'none';
+    }
+
+    // WATER TRACKER LOGIC
+    let waterGlasses = 0;
+    function toggleWaterGlass(num) {
+      const glassBtn = document.getElementById('glass_' + num);
+      
+      // If clicking a glass that is active, and it is the highest active glass, we toggle it off.
+      // Otherwise we activate all glasses up to 'num'.
+      if (glassBtn.classList.contains('active') && (num === waterGlasses)) {
+        waterGlasses = num - 1;
+      } else {
+        waterGlasses = num;
+      }
+
+      updateWaterUI();
+      saveWaterState();
+    }
+
+    function updateWaterUI() {
+      // Update glass buttons
+      for (let i = 1; i <= 10; i++) {
+        const btn = document.getElementById('glass_' + i);
+        if (i <= waterGlasses) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      }
+
+      // Update counter and bar
+      document.getElementById('waterCounter').innerText = `${waterGlasses} / 10 Vasos`;
+      const fillPercentage = Math.min((waterGlasses / 10) * 100, 100);
+      document.getElementById('waterProgress').style.width = fillPercentage + '%';
+    }
+
+    function saveWaterState() {
+      const dateKey = getTodayDateKey();
+      localStorage.setItem('water_logged_' + dateKey, waterGlasses);
+    }
+
+    function loadWaterState() {
+      const dateKey = getTodayDateKey();
+      const saved = localStorage.getItem('water_logged_' + dateKey);
+      waterGlasses = saved ? parseInt(saved) : 0;
+      updateWaterUI();
+    }
+
+    // HELPER FUNCTIONS
+    function getTodayDateKey() {
+      const today = new Date();
+      return today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+    }
+  </script>
+</body>
+</html>
