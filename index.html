@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi Control Pre-Quirúrgico - Milton Fernando Chitacapa</title>
+  <title>Mi Control Post-Quirúrgico - Milton Fernando Chitacapa</title>
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -930,6 +930,30 @@
       font-family: 'Outfit', sans-serif;
     }
 
+    /* ESTILO POSTOPERATORIO NO APLICA */
+    .diet-time-item.hospital-na {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .diet-time-item.hospital-na::before {
+      background: var(--text-muted) !important;
+      box-shadow: none !important;
+    }
+
+    .diet-time-item.hospital-na .diet-time-card {
+      border-style: dashed;
+      background: rgba(39, 39, 42, 0.15);
+    }
+
+    .diet-time-item.hospital-na .diet-time-title::after {
+      content: " (En Hospital / No aplica)";
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-left: 8px;
+    }
+
     /* FOOTER */
     footer {
       text-align: center;
@@ -950,7 +974,7 @@
       <div class="header-content">
         <div class="patient-info">
           <h1>Milton Fernando Chitacapa A.</h1>
-          <p style="color: var(--secondary); font-size: 0.9rem; font-weight: 500; font-family: 'Outfit', sans-serif;">Procedimiento: Cirugía (Quirófano)</p>
+          <p style="color: var(--secondary); font-size: 0.9rem; font-weight: 500; font-family: 'Outfit', sans-serif;">Procedimiento: Postoperatorio (1ª Semana)</p>
           <div class="patient-meta">
             <div class="meta-tag">Edad: <strong>35 años</strong></div>
             <div class="meta-tag">Peso: <strong>110.0 kg</strong></div>
@@ -959,7 +983,7 @@
           </div>
         </div>
         <div class="surgery-countdown">
-          <span class="countdown-title">Preparación Pre-Op</span>
+          <span class="countdown-title">Recuperación Post-Op</span>
           <span class="countdown-days" id="countdownText">Cargando estado...</span>
           <span class="date-today" id="currentDateText"></span>
         </div>
@@ -987,201 +1011,129 @@
     <!-- ============================================== -->
     <div id="medicamentos" class="tab-content active">
       
-      <!-- Domingo Warning banner -->
-      <div class="alert-card" id="domingoMedAlert" style="display: none;">
-        <div class="alert-header">
+      <!-- Regla de Oro Banner -->
+      <div class="alert-card" id="goldRuleAlert">
+        <div class="alert-header" style="color: var(--danger); border-color: rgba(239, 68, 68, 0.4);">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          ⚠️ ATENCIÓN: DOMINGO 14 DE JUNIO
+          ⚠️ REGLA DE ORO PARA EL POSTOPERATORIO
         </div>
         <div class="alert-body">
-          <p><strong>Suspensión de Suplementos:</strong> Hoy debes suspender todos los suplementos (Biotina, Omega, Vitamina C, Ácido fólico, etc.). Solo mantén la medicación indicada específicamente por tus especialistas o comunícate con tu doctor si tienes dudas con la toma de Rumodo.</p>
-          <p style="margin-top: 8px; font-weight: bold; color: var(--danger)">Ayuno total desde las 22:00 (10:00 PM).</p>
+          <p>Tu nuevo estómago tiene una capacidad máxima de 100 ml. <strong>QUEDA ESTRICTAMENTE PROHIBIDO TOMAR PASTILLAS ENTERAS</strong>.</p>
+          <p style="margin-top: 8px; color: var(--warning); font-weight: 600;">Cualquier medicación que tomes debe ser abierta (si es cápsula), triturada o cortada en 6 a 8 trozos muy pequeños para evitar dolor o dificultad de paso.</p>
         </div>
       </div>
 
-      <!-- Med day switcher simulation -->
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-        <span style="font-size: 0.85rem; color: var(--text-muted)">Filtrar cronograma para:</span>
-        <div class="med-day-simulator">
-          <button class="day-selector-btn active" id="btnMedNormal" onclick="setMedDayMode('normal')">Día Normal (10 al 13 Jun)</button>
-          <button class="day-selector-btn" id="btnMedDomingo" onclick="setMedDayMode('domingo')">Domingo 14 de Junio</button>
-        </div>
-      </div>
-
-      <!-- MEDICAMENTOS MAÑANA -->
+      <!-- MEDICAMENTOS ACTIVOS -->
       <div class="med-group">
-        <h3 class="med-group-header">Mañana</h3>
-        <div class="med-list">
-          <!-- Biotina -->
-          <div class="med-item" onclick="toggleMedCheckbox('med_biotina_am')" data-supplement="true" id="card_med_biotina_am">
-            <div class="med-checkbox-container">
-              <input type="checkbox" class="med-checkbox" id="med_biotina_am" onclick="event.stopPropagation(); saveMedState('med_biotina_am')">
-            </div>
-            <div class="med-info">
-              <div class="med-name">Biotina + Calcio + Magnesio + Zinc</div>
-              <div class="med-dose">Toma: 08:00 AM</div>
-              <div class="med-instruction">Tomar 1 dosis / tableta.</div>
-            </div>
-            <span class="med-source">Cirujano</span>
-          </div>
-
-          <!-- Ácido Fólico -->
-          <div class="med-item" onclick="toggleMedCheckbox('med_folico_am')" data-supplement="true" id="card_med_folico_am">
-            <div class="med-checkbox-container">
-              <input type="checkbox" class="med-checkbox" id="med_folico_am" onclick="event.stopPropagation(); saveMedState('med_folico_am')">
-            </div>
-            <div class="med-info">
-              <div class="med-name">Ácido Fólico 5 mg</div>
-              <div class="med-dose">Toma: 08:00 AM</div>
-              <div class="med-instruction">Tomar 1 tableta para preparación celular.</div>
-            </div>
-            <span class="med-source">Cirujano</span>
-          </div>
-
-          <!-- Omega Suplemento -->
-          <div class="med-item" onclick="toggleMedCheckbox('med_omega_am')" data-supplement="true" id="card_med_omega_am">
-            <div class="med-checkbox-container">
-              <input type="checkbox" class="med-checkbox" id="med_omega_am" onclick="event.stopPropagation(); saveMedState('med_omega_am')">
-            </div>
-            <div class="med-info">
-              <div class="med-name">Omega (Suplemento)</div>
-              <div class="med-dose">Toma: 09:00 AM</div>
-              <div class="med-instruction">Tomar 1 cápsula.</div>
-            </div>
-            <span class="med-source">Cirujano</span>
-          </div>
-
-          <!-- Vitamina C -->
-          <div class="med-item" onclick="toggleMedCheckbox('med_vitc_am')" data-supplement="true" id="card_med_vitc_am">
-            <div class="med-checkbox-container">
-              <input type="checkbox" class="med-checkbox" id="med_vitc_am" onclick="event.stopPropagation(); saveMedState('med_vitc_am')">
-            </div>
-            <div class="med-info">
-              <div class="med-name">Vitamina C en Polvo</div>
-              <div class="med-dose">Toma: 10:00 AM</div>
-              <div class="med-instruction">1 cucharadita disuelta en un vaso de agua.</div>
-            </div>
-            <span class="med-source">Cirujano</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- MEDICAMENTOS TARDE -->
-      <div class="med-group">
-        <h3 class="med-group-header">Tarde</h3>
+        <h3 class="med-group-header">Medicación Activa en Casa (Confirmar con el doctor)</h3>
         <div class="med-list">
           <!-- Omacor -->
-          <div class="med-item" onclick="toggleMedCheckbox('med_omacor')" data-supplement="true" id="card_med_omacor">
+          <div class="med-item" onclick="toggleMedCheckbox('med_omacor')" id="card_med_omacor">
             <div class="med-checkbox-container">
               <input type="checkbox" class="med-checkbox" id="med_omacor" onclick="event.stopPropagation(); saveMedState('med_omacor')">
             </div>
             <div class="med-info">
               <div class="med-name">Omacor (Omega-3 Concentrado)</div>
-              <div class="med-dose">Toma: Luego del Almuerzo</div>
-              <div class="med-instruction">Tomar 1 cápsula (recetado para control de dislipidemia).</div>
+              <div class="med-dose">Toma: Después del Almuerzo</div>
+              <div class="med-instruction">
+                <span style="color: var(--warning); font-weight: 600;">⚠️ IMPORTANTE:</span> Preguntar al doctor en el hospital cómo tomar este fármaco (es una cápsula de gel/aceite).
+              </div>
+            </div>
+            <span class="med-source">Cardióloga</span>
+          </div>
+
+          <!-- Recolmax -->
+          <div class="med-item" onclick="toggleMedCheckbox('med_recolmax')" id="card_med_recolmax">
+            <div class="med-checkbox-container">
+              <input type="checkbox" class="med-checkbox" id="med_recolmax" onclick="event.stopPropagation(); saveMedState('med_recolmax')">
+            </div>
+            <div class="med-info">
+              <div class="med-name">RECOLMAX 20-10 mg (Rosuvastatina/Ezetimiba)</div>
+              <div class="med-dose">Toma: 09:00 PM</div>
+              <div class="med-instruction">
+                <span style="color: var(--warning); font-weight: 600;">⚠️ IMPORTANTE:</span> Cortar/triturar en 6-8 trozos pequeños. Confirmar si se retoma el martes.
+              </div>
             </div>
             <span class="med-source">Cardióloga</span>
           </div>
         </div>
       </div>
 
-      <!-- MEDICAMENTOS NOCHE -->
+      <!-- MEDICAMENTOS SUSPENDIDOS (REGLA 15 DÍAS) -->
       <div class="med-group">
-        <h3 class="med-group-header">Noche</h3>
-        <div class="med-list">
-          <!-- Biotina PM -->
-          <div class="med-item" onclick="toggleMedCheckbox('med_biotina_pm')" data-supplement="true" id="card_med_biotina_pm">
-            <div class="med-checkbox-container">
-              <input type="checkbox" class="med-checkbox" id="med_biotina_pm" onclick="event.stopPropagation(); saveMedState('med_biotina_pm')">
-            </div>
+        <h3 class="med-group-header" style="color: var(--text-muted); font-size: 0.85rem;">Suplementos en Pausa (Retomar a los 15 días post-op - aprox. 30 de Junio)</h3>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px; font-style: italic;">
+          Según el manual de la cirugía, el estómago debe descansar de vitaminas durante las primeras 2 semanas para enfocarse en líquidos y proteínas.
+        </p>
+        <div class="med-list" style="opacity: 0.5;">
+          <!-- Biotina AM -->
+          <div class="med-item" style="pointer-events: none; border-color: var(--border-color);">
             <div class="med-info">
-              <div class="med-name">Biotina + Calcio + Magnesio + Zinc</div>
+              <div class="med-name" style="text-decoration: line-through;">Biotina + Calcio + Magnesio + Zinc (AM)</div>
+              <div class="med-dose">Toma: 08:00 AM</div>
+            </div>
+            <span class="med-source">Cirujano</span>
+          </div>
+
+          <!-- Ácido Fólico AM -->
+          <div class="med-item" style="pointer-events: none; border-color: var(--border-color);">
+            <div class="med-info">
+              <div class="med-name" style="text-decoration: line-through;">Ácido Fólico 5 mg (AM)</div>
+              <div class="med-dose">Toma: 08:00 AM</div>
+            </div>
+            <span class="med-source">Cirujano</span>
+          </div>
+
+          <!-- Omega AM -->
+          <div class="med-item" style="pointer-events: none; border-color: var(--border-color);">
+            <div class="med-info">
+              <div class="med-name" style="text-decoration: line-through;">Omega (Suplemento)</div>
+              <div class="med-dose">Toma: 09:00 AM</div>
+            </div>
+            <span class="med-source">Cirujano</span>
+          </div>
+
+          <!-- Vitamina C AM -->
+          <div class="med-item" style="pointer-events: none; border-color: var(--border-color);">
+            <div class="med-info">
+              <div class="med-name" style="text-decoration: line-through;">Vitamina C en Polvo</div>
+              <div class="med-dose">Toma: 10:00 AM</div>
+            </div>
+            <span class="med-source">Cirujano</span>
+          </div>
+
+          <!-- Biotina PM -->
+          <div class="med-item" style="pointer-events: none; border-color: var(--border-color);">
+            <div class="med-info">
+              <div class="med-name" style="text-decoration: line-through;">Biotina + Calcio + Magnesio + Zinc (PM)</div>
               <div class="med-dose">Toma: 08:00 PM</div>
-              <div class="med-instruction">Tomar 1 dosis / tableta.</div>
             </div>
             <span class="med-source">Cirujano</span>
           </div>
 
           <!-- Ácido Fólico PM -->
-          <div class="med-item" onclick="toggleMedCheckbox('med_folico_pm')" data-supplement="true" id="card_med_folico_pm">
-            <div class="med-checkbox-container">
-              <input type="checkbox" class="med-checkbox" id="med_folico_pm" onclick="event.stopPropagation(); saveMedState('med_folico_pm')">
-            </div>
+          <div class="med-item" style="pointer-events: none; border-color: var(--border-color);">
             <div class="med-info">
-              <div class="med-name">Ácido Fólico 5 mg</div>
+              <div class="med-name" style="text-decoration: line-through;">Ácido Fólico 5 mg (PM)</div>
               <div class="med-dose">Toma: 08:00 PM</div>
-              <div class="med-instruction">Tomar 1 tableta.</div>
-            </div>
-            <span class="med-source">Cirujano</span>
-          </div>
-
-          <!-- Rumodo -->
-          <div class="med-item" onclick="toggleMedCheckbox('med_rumodo')" data-supplement="false" id="card_med_rumodo">
-            <div class="med-checkbox-container">
-              <input type="checkbox" class="med-checkbox" id="med_rumodo" onclick="event.stopPropagation(); saveMedState('med_rumodo')">
-            </div>
-            <div class="med-info">
-              <div class="med-name">Rumodo 20/10 mg (Rosuvastatina/Ezetimiba)</div>
-              <div class="med-dose">Toma: 09:00 PM</div>
-              <div class="med-instruction">Tomar 1 comprimido (Estatina introducida para dislipidemia mixta).</div>
-            </div>
-            <span class="med-source">Cardióloga</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- SUPLEMENTOS / PAUTAS ESPECIALES -->
-      <div class="med-group">
-        <h3 class="med-group-header">Suplementos Periódicos y Deporte</h3>
-        <div class="med-list">
-          <!-- Bari Isilate Protein -->
-          <div class="med-item" onclick="toggleMedCheckbox('med_proteina')" data-supplement="true" id="card_med_proteina">
-            <div class="med-checkbox-container">
-              <input type="checkbox" class="med-checkbox" id="med_proteina" onclick="event.stopPropagation(); saveMedState('med_proteina')">
-            </div>
-            <div class="med-info">
-              <div class="med-name">Bari Isilate Protein</div>
-              <div class="med-dose">Toma: Durante la caminata diaria</div>
-              <div class="med-instruction">Mezclar 2 medidas en 1 vaso y medio de agua. Tomar de a sorbos.</div>
-            </div>
-            <span class="med-source">Cirujano</span>
-          </div>
-
-          <!-- Aquilea -->
-          <div class="med-item" onclick="toggleMedCheckbox('med_aquilea')" data-supplement="true" id="card_med_aquilea">
-            <div class="med-checkbox-container">
-              <input type="checkbox" class="med-checkbox" id="med_aquilea" onclick="event.stopPropagation(); saveMedState('med_aquilea')">
-            </div>
-            <div class="med-info">
-              <div class="med-name">Aquilea</div>
-              <div class="med-dose">Toma: Durante el ejercicio</div>
-              <div class="med-instruction">Mezclar 1 medida con la proteína Bari Isilate.</div>
             </div>
             <span class="med-source">Cirujano</span>
           </div>
 
           <!-- Hidroferol -->
-          <div class="med-item" onclick="toggleMedCheckbox('med_hidroferol')" data-supplement="true" id="card_med_hidroferol">
-            <div class="med-checkbox-container">
-              <input type="checkbox" class="med-checkbox" id="med_hidroferol" onclick="event.stopPropagation(); saveMedState('med_hidroferol')">
-            </div>
+          <div class="med-item" style="pointer-events: none; border-color: var(--border-color);">
             <div class="med-info">
-              <div class="med-name">Hidroferol 0.2166 mg</div>
+              <div class="med-name" style="text-decoration: line-through;">Hidroferol 0.2166 mg</div>
               <div class="med-dose">Frecuencia: Semanal</div>
-              <div class="med-instruction">Tomar 1 cápsula cada semana por 3 meses (luego 1 cada 15 días). Reposición por déficit de Vitamina D.</div>
             </div>
             <span class="med-source">Cirujano</span>
           </div>
 
           <!-- Keutral -->
-          <div class="med-item" onclick="toggleMedCheckbox('med_keutral')" data-supplement="true" id="card_med_keutral">
-            <div class="med-checkbox-container">
-              <input type="checkbox" class="med-checkbox" id="med_keutral" onclick="event.stopPropagation(); saveMedState('med_keutral')">
-            </div>
+          <div class="med-item" style="pointer-events: none; border-color: var(--border-color);">
             <div class="med-info">
-              <div class="med-name">Keutral 10.000 UI (Ampollas)</div>
+              <div class="med-name" style="text-decoration: line-through;">Keutral 10.000 UI (Ampollas)</div>
               <div class="med-dose">Frecuencia: Cada 3 semanas</div>
-              <div class="med-instruction">Inyectar 1 ampolla intramuscular (recetado para déficit de Vitamina D).</div>
             </div>
             <span class="med-source">Cirujano</span>
           </div>
@@ -1222,108 +1174,180 @@
         <p style="font-size:0.75rem; color: var(--text-muted); margin-top:8px; text-align:center;">Cada vaso equivale a aprox. 250ml. Evita tomar líquidos muy rápido (toma a sorbos).</p>
       </div>
 
+      <!-- Reglas Vitales de Alimentación -->
+      <div class="alert-card" id="rulesForCaregivers" style="border-color: var(--secondary); background: linear-gradient(135deg, rgba(6, 182, 212, 0.08) 0%, rgba(79, 70, 229, 0.05) 100%); margin-bottom: 24px;">
+        <div class="alert-header" style="color: var(--secondary);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-11-7-11S5 10.7 5 15a7 7 0 0 0 7 7z"/></svg>
+          📋 REGLAS VITALES DE ALIMENTACIÓN (Cuidado del Paciente)
+        </div>
+        <div class="alert-body">
+          <ul style="list-style-type: none; display: flex; flex-direction: column; gap: 8px; padding-left: 0; font-size: 0.9rem;">
+            <li>🥄 <strong>Cuchara de bebé:</strong> El paciente debe comer únicamente con cuchara pequeña de bebé.</li>
+            <li>📏 <strong>Porción máxima:</strong> Cada tiempo de comida debe ser de <strong>máximo 150 ml</strong> (menos de la mitad de un vaso). Si el paciente se llena antes, debe parar de inmediato.</li>
+            <li>🕸️ <strong>Cernido ultra fino:</strong> Todo debe estar perfectamente colado con malla fina o lienzo. Cero residuos, fibra, bagazo o pepas.</li>
+            <li>🌡️ <strong>Temperatura controlada:</strong> Debe estar tibio o a temperatura ambiente (nada hirviendo ni congelado).</li>
+            <li>🚫 <strong>Sin sorbetes (pajitas):</strong> Prohibido usar sorbetes, ya que introducen aire en el estómago y causan gases y cólicos.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- Toggle diet phase -->
       <div class="diet-day-toggle">
-        <button class="diet-toggle-btn active" id="btnDietNormal" onclick="setDietDayMode('normal')">
-          Cronograma Semanal (Miércoles 10 - Sábado 13)
+        <button class="diet-toggle-btn active" id="btnDietMartes" onclick="setDietDayMode('martes')">
+          Martes 16 Jun (Retorno a Casa)
         </button>
-        <button class="diet-toggle-btn" id="btnDietDomingo" onclick="setDietDayMode('domingo')">
-          ⚠️ Último Día: Domingo 14 de Junio
+        <button class="diet-toggle-btn" id="btnDietCompleto" onclick="setDietDayMode('completo')">
+          Miércoles a Domingo (Rutina Completa)
         </button>
       </div>
 
-      <!-- DIETA NORMAL CONTENT -->
-      <div id="dietNormalContent">
+      <!-- DIETA POSTOPERATORIA CONTENT -->
+      <div id="dietPostopContent">
         <div class="diet-header-block">
-          <h3 style="color: var(--secondary); margin-bottom: 6px; font-family:'Outfit';">Cronograma Diario Pre-Operatorio</h3>
-          <p style="font-size:0.9rem; color: var(--text-main);">Fase de líquidos claros para reducir tamaño hepático (esteatosis grado II) y limpiar tracto digestivo antes de la cirugía.</p>
+          <h3 style="color: var(--secondary); margin-bottom: 6px; font-family:'Outfit';">Líquidos Claros y Nutritivos (1ª Semana Post-Op)</h3>
+          <p style="font-size:0.9rem; color: var(--text-main);">Fase de adaptación gástrica postoperatoria. Cuidado estricto del volumen por porción.</p>
         </div>
 
         <div class="diet-timeline">
-          <!-- Desayuno -->
-          <div class="diet-time-item">
-            <div class="diet-time-hour">07:30 AM</div>
+          <!-- 07:00 AM -->
+          <div class="diet-time-item" id="diet_item_07am">
+            <div class="diet-time-hour">07:00 AM</div>
             <div class="diet-time-card">
-              <div class="diet-time-title">Desayuno Líquido</div>
+              <div class="diet-time-title">Desayuno: Yogurt Griego</div>
               <div class="diet-time-desc">
-                <ul>
-                  <li><strong>Infusión caliente:</strong> 1 taza de café suave (o descafeinado) o agüita de manzanilla, hierbaluisa o té. Endulzado <em>solo con stevia o splenda en gotas</em>.</li>
-                  <li><strong>Lácteo líquido:</strong> 1 vaso de yogurt natural, dietético o light (totalmente líquido, <strong>sin trozos</strong> de frutas ni cereales).</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- Colación mañana -->
-          <div class="diet-time-item">
-            <div class="diet-time-hour">10:30 AM</div>
-            <div class="diet-time-card">
-              <div class="diet-time-title">Media Mañana (Colación)</div>
-              <div class="diet-time-desc">
-                <ul>
-                  <li><strong>Gelatina Light:</strong> 1 taza de gelatina light (sin azúcar) o un helado de hielo (tipo "bolo" de agua) casero hecho con jugo natural filtrado o edulcorante.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- Almuerzo -->
-          <div class="diet-time-item">
-            <div class="diet-time-hour">13:30 PM</div>
-            <div class="diet-time-card">
-              <div class="diet-time-title">Almuerzo Nutritivo Filtrado</div>
-              <div class="diet-time-desc">
-                <p><strong>Caldo transparente:</strong> 1 o 2 tazas.</p>
+                <p><strong>Cantidad:</strong> 1/2 taza (máximo 120 ml).</p>
                 <div class="diet-rule-box">
-                  <strong>Preparación:</strong> Hierve huesos de pollo, carne o pescado con cebolla, ajo, cilantro, apio y un poco de sal (bajo en sodio).
-                  <br><strong style="color: var(--danger)">Regla de oro:</strong> Ciérnelo/colalo perfectamente antes de tomar. <strong>Solo te tomas el agua</strong> con sabor. No puede pasar ni un solo pedazo sólido de fibra o grasa.
+                  <strong>Preparación:</strong> Servir yogurt griego natural, descremado y sin azúcar. Batirlo enérgicamente con una cucharilla dentro de la taza para romper su consistencia y dejarlo completamente líquido y fluido antes de consumir.
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Colación tarde -->
-          <div class="diet-time-item">
-            <div class="diet-time-hour">16:30 PM</div>
+          <!-- 08:00 AM -->
+          <div class="diet-time-item" id="diet_item_08am">
+            <div class="diet-time-hour">08:00 AM</div>
             <div class="diet-time-card">
-              <div class="diet-time-title">Media Tarde (Colación)</div>
+              <div class="diet-time-title">Hidratación: Té de Menta</div>
               <div class="diet-time-desc">
-                <ul>
-                  <li><strong>Jugo transparente:</strong> 1 vaso de jugo de manzana, arándanos o uvas. Si lo licúas tú mismo, ciérnelo muy bien para eliminar toda la pulpa. También puedes tomar suero oral.</li>
-                </ul>
+                <p><strong>Cantidad:</strong> 1/2 taza (90 ml a 100 ml).</p>
+                <div class="diet-rule-box">
+                  <strong>Preparación:</strong> Hervir agua y colocar una bolsita de té de menta o unas hojas frescas bien lavadas. Dejar reposar hasta que esté tibio. Endulzar únicamente con 2 o 3 gotas de Stevia o Splenda (no usar azúcar). Cernir si se usaron hojas.
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Merienda -->
-          <div class="diet-time-item">
-            <div class="diet-time-hour">19:30 PM</div>
+          <!-- 09:00 AM -->
+          <div class="diet-time-item" id="diet_item_09am">
+            <div class="diet-time-hour">09:00 AM</div>
             <div class="diet-time-card">
-              <div class="diet-time-title">Merienda / Cena</div>
+              <div class="diet-time-title">Jugo Combinado: Tomate de Árbol y Zanahoria (Filtrado)</div>
               <div class="diet-time-desc">
-                <ul>
-                  <li><strong>Opción Caliente:</strong> 1 o 2 tazas de caldo transparente (igual que en el almuerzo).</li>
-                  <li><strong>Opción Dulce:</strong> 1 vaso de yogurt dietético líquido (si prefieres algo dulce).</li>
-                </ul>
+                <p><strong>Cantidad:</strong> 1/2 vaso (máximo 120 ml).</p>
+                <div class="diet-rule-box">
+                  <strong>Preparación:</strong> Licuar tomate de árbol pelado y un trozo de zanahoria con abundante agua filtrada (no usar extractor). Colar el jugo resultante por un colador ultra fino o gasa <strong>dos veces consecutivas</strong>. Debe quedar totalmente traslúcido.
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      <!-- DIETA DOMINGO CONTENT -->
-      <div id="dietDomingoContent" style="display: none;">
-        <div class="alert-card" style="border-color: var(--danger); background: rgba(239, 68, 68, 0.05); margin-bottom: 20px;">
-          <div class="alert-header" style="color: var(--danger);">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            INDICACIONES CRÍTICAS DE AYUNO Y MEDIDAS (DOMINGO 14 JUNIO)
+          <!-- 11:00 AM -->
+          <div class="diet-time-item" id="diet_item_11am">
+            <div class="diet-time-hour">11:00 AM</div>
+            <div class="diet-time-card">
+              <div class="diet-time-title">Refuerzo de Proteína: Whey Protein</div>
+              <div class="diet-time-desc">
+                <p><strong>Cantidad:</strong> 1 vaso y medio de agua con la dosis indicada de proteína.</p>
+                <div class="diet-rule-box">
+                  <strong>Preparación:</strong> Mezclar el polvo de proteína WHEY en agua fría o al ambiente. Agitar muy bien hasta que se disuelva por completo sin grumos. Tomar muy despacio, a sorbos pequeños, a lo largo de 30 a 45 minutos.
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="alert-body" style="font-size: 0.95rem;">
-            <ol style="margin-left: 20px; display: flex; flex-direction: column; gap: 8px;">
-              <li><strong>Horario de alimentación:</strong> Sigue exactamente el mismo cronograma de líquidos claros (07:30, 10:30, 13:30, 16:30, 19:30).</li>
-              <li><strong style="color: var(--warning)">Suspensión de Suplementos:</strong> ¡Hoy no tomes biotina, omega, vitamina C, ácido fólico ni otros suplementos!</li>
-              <li><strong style="color: var(--danger); font-size:1.1rem; text-decoration: underline;">AYUNO TOTAL DESDE LAS 22:00:</strong> A partir de las 10:00 PM del domingo, queda estrictamente prohibido comer o tomar cualquier cosa (ni siquiera agua). Estómago totalmente vacío para ingresar a quirófano.</li>
-            </ol>
+
+          <!-- 12:00 PM -->
+          <div class="diet-time-item" id="diet_item_12pm">
+            <div class="diet-time-hour">12:00 PM</div>
+            <div class="diet-time-card">
+              <div class="diet-time-title">Almuerzo: Caldo de Pollo con Verduras (Solo Líquido)</div>
+              <div class="diet-time-desc">
+                <p><strong>Cantidad:</strong> 1/2 taza (120 ml).</p>
+                <div class="diet-rule-box">
+                  <strong>Preparación:</strong> Cocinar pechuga de pollo limpia (sin piel), espinaca fresca, una rama de apio, media cebolla entera y una pizca de sal. Pasar por colador fino. Tomar solo el agua limpia resultante.
+                  <br><strong style="color: var(--secondary)">Nota de preparación:</strong> Guardar el pollo para consumo familiar y reservar obligatoriamente la espinaca cocida para la tarde (15:00 PM).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 13:00 PM -->
+          <div class="diet-time-item" id="diet_item_13pm">
+            <div class="diet-time-hour">13:00 PM</div>
+            <div class="diet-time-card">
+              <div class="diet-time-title">Suplemento Médico: Proteína Maximum</div>
+              <div class="diet-time-desc">
+                <p><strong>Cantidad:</strong> Tomar a voluntad y tolerancia en este espacio.</p>
+                <div class="diet-rule-box">
+                  <strong>Preparación:</strong> Disolver la proteína líquida MAXIMUM indicada por el doctor en agua limpia y tomar lentamente a sorbos pequeños.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 14:00 PM -->
+          <div class="diet-time-item" id="diet_item_14pm">
+            <div class="diet-time-hour">14:00 PM</div>
+            <div class="diet-time-card">
+              <div class="diet-time-title">Batido de Fruta: Manzana con Leche Descremada y Deslactosada</div>
+              <div class="diet-time-desc">
+                <p><strong>Cantidad:</strong> 1/2 taza (120 ml).</p>
+                <div class="diet-rule-box">
+                  <strong>Preparación:</strong> Pelar y descorazonar media manzana (hervirla previamente unos minutos para ablandarla). Licuar con 1/2 taza de leche descremada y deslactosada junto con 2 gotas de edulcorante. Pasar el batido por el colador fino.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 15:00 PM -->
+          <div class="diet-time-item" id="diet_item_15pm">
+            <div class="diet-time-hour">15:00 PM</div>
+            <div class="diet-time-card">
+              <div class="diet-time-title">Tarde: Crema Líquida de Espinaca (Sin Lácteos)</div>
+              <div class="diet-time-desc">
+                <p><strong>Cantidad:</strong> 1/2 taza (120 ml).</p>
+                <div class="diet-rule-box">
+                  <strong>Preparación:</strong> Tomar la espinaca bien cocida reservada del almuerzo. Licuarla con un poco del mismo caldo de pollo. Pasar por el colador fino para retirar venas o fibras. Debe quedar sedosa y completamente líquida (sin añadir leche, papas ni mantequilla).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 18:00 PM -->
+          <div class="diet-time-item" id="diet_item_18pm">
+            <div class="diet-time-hour">18:00 PM</div>
+            <div class="diet-time-card">
+              <div class="diet-time-title">Snack de la Tarde: Whey Protein</div>
+              <div class="diet-time-desc">
+                <p><strong>Cantidad:</strong> 1 vaso y medio de agua con dosis de proteína.</p>
+                <div class="diet-rule-box">
+                  <strong>Preparación:</strong> Disolver el polvo WHEY en el agua, asegurando cero grumos, y tomar muy despacio a sorbos pequeños.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 20:00 PM -->
+          <div class="diet-time-item" id="diet_item_20pm">
+            <div class="diet-time-hour">20:00 PM</div>
+            <div class="diet-time-card">
+              <div class="diet-time-title">Cena: Yogurt Griego</div>
+              <div class="diet-time-desc">
+                <p><strong>Cantidad:</strong> 1/2 taza (120 ml).</p>
+                <div class="diet-rule-box">
+                  <strong>Preparación:</strong> Repetir el proceso del desayuno. Servir yogurt griego natural descremado y sin azúcar, batirlo muy bien para licuar su consistencia y consumir templado o a temperatura ambiente.
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1347,7 +1371,6 @@
           </ul>
         </div>
       </div>
-
     </div>
 
     <!-- ============================================== -->
@@ -1793,7 +1816,7 @@
 
     <!-- FOOTER -->
     <footer>
-      <p>Control de Salud Milton Fernando Chitacapa. Creado para seguimiento pre-quirúrgico.</p>
+      <p>Control de Salud Milton Fernando Chitacapa. Creado para seguimiento post-quirúrgico.</p>
       <p style="margin-top: 4px; color: rgba(255,255,255,0.1)">Diseñado con tecnología local del navegador (localStorage).</p>
     </footer>
 
@@ -1801,28 +1824,25 @@
 
   <!-- JAVASCRIPT LOGIC -->
   <script>
-    // System simulated date (starts June 9th as per local metadata)
-    // The pre-op diet starts June 10th and ends June 14th. Surgery is June 15th.
-    const PREOP_START = new Date("2026-06-10T00:00:00");
-    const PREOP_END = new Date("2026-06-14T23:59:59");
     const SURGERY_DATE = new Date("2026-06-15T08:00:00");
-
-    let currentDayMode = 'normal'; // 'normal' (10-13) or 'domingo' (14)
 
     window.onload = function() {
       updateHeaderStatus();
       loadMedStates();
       loadWaterState();
       
-      // Auto-set simulator based on actual date
+      // Auto-set diet selector based on actual date
       const today = new Date();
-      // For testing, let's look at the current year/month/day
-      if (today.getMonth() === 5 && today.getDate() === 14 && today.getFullYear() === 2026) {
-        setDietDayMode('domingo');
-        setMedDayMode('domingo');
+      const todayDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const surgeryDateOnly = new Date(SURGERY_DATE.getFullYear(), SURGERY_DATE.getMonth(), SURGERY_DATE.getDate());
+      
+      const diffTime = todayDate - surgeryDateOnly;
+      const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
+
+      if (diffDays === 1) { // June 16 (Martes)
+        setDietDayMode('martes');
       } else {
-        setDietDayMode('normal');
-        setMedDayMode('normal');
+        setDietDayMode('completo');
       }
     };
 
@@ -1832,20 +1852,25 @@
       const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
       document.getElementById('currentDateText').innerText = "Hoy: " + today.toLocaleDateString('es-EC', options);
 
-      const diffTime = SURGERY_DATE - today;
-      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      // We normalize dates to ignore hours for day count calculation
+      const todayDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const surgeryDateOnly = new Date(SURGERY_DATE.getFullYear(), SURGERY_DATE.getMonth(), SURGERY_DATE.getDate());
+      
+      const diffTime = todayDate - surgeryDateOnly;
+      const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
 
       let statusMsg = "";
-      if (diffDays > 5) {
-        statusMsg = `Faltan ${diffDays} días para la cirugía`;
-      } else if (diffDays > 1) {
-        statusMsg = `Día ${6 - diffDays} de dieta (Faltan ${diffDays} días)`;
-      } else if (diffDays === 1) {
-        statusMsg = "¡Mañana es la cirugía! (Ayuno total hoy desde las 22:00)";
+      if (diffDays < 0) {
+        const absDays = Math.abs(diffDays);
+        if (absDays === 1) {
+          statusMsg = "¡Mañana es la cirugía! (Ayuno total desde las 22:00)";
+        } else {
+          statusMsg = `Faltan ${absDays} días para la cirugía`;
+        }
       } else if (diffDays === 0) {
-        statusMsg = "DÍA DE LA CIRUGÍA";
+        statusMsg = "¡DÍA DE LA CIRUGÍA!";
       } else {
-        statusMsg = "Post-quirúrgico";
+        statusMsg = `Día ${diffDays} de recuperación Post-Op`;
       }
       document.getElementById('countdownText').innerText = statusMsg;
     }
@@ -1902,22 +1927,18 @@
         card.classList.remove('checked');
       }
 
-      // Save to localStorage with date key (e.g. med_biotina_am_2026-06-09)
       const dateKey = getTodayDateKey();
       localStorage.setItem(medId + '_' + dateKey, checkbox.checked ? '1' : '0');
     }
 
     function loadMedStates() {
       const dateKey = getTodayDateKey();
-      const medIds = [
-        'med_biotina_am', 'med_folico_am', 'med_omega_am', 'med_vitc_am',
-        'med_omacor', 'med_biotina_pm', 'med_folico_pm', 'med_rumodo',
-        'med_proteina', 'med_aquilea', 'med_hidroferol', 'med_keutral'
-      ];
+      const medIds = ['med_omacor', 'med_recolmax'];
 
       for (let medId of medIds) {
         const checkbox = document.getElementById(medId);
         const card = document.getElementById('card_' + medId);
+        if (!checkbox || !card) continue;
         const saved = localStorage.getItem(medId + '_' + dateKey);
 
         if (saved === '1') {
@@ -1930,43 +1951,23 @@
       }
     }
 
-    function setMedDayMode(mode) {
-      // Update buttons
-      document.getElementById('btnMedNormal').classList.toggle('active', mode === 'normal');
-      document.getElementById('btnMedDomingo').classList.toggle('active', mode === 'domingo');
+    // DIETA LOGIC
+    function setDietDayMode(mode) {
+      document.getElementById('btnDietMartes').classList.toggle('active', mode === 'martes');
+      document.getElementById('btnDietCompleto').classList.toggle('active', mode === 'completo');
 
-      // Show/Hide warning banner
-      document.getElementById('domingoMedAlert').style.display = mode === 'domingo' ? 'block' : 'none';
-
-      // Lock/Unlock supplements
-      const supplements = document.querySelectorAll('[data-supplement="true"]');
-      for (let item of supplements) {
-        if (mode === 'domingo') {
-          item.classList.add('suspended');
-          const checkbox = item.querySelector('.med-checkbox');
-          if (checkbox) checkbox.checked = false;
-        } else {
-          item.classList.remove('suspended');
-          // Reload their actual state
-          const medId = item.id.replace('card_', '');
-          const dateKey = getTodayDateKey();
-          const saved = localStorage.getItem(medId + '_' + dateKey);
-          const checkbox = document.getElementById(medId);
-          if (checkbox) {
-            checkbox.checked = saved === '1';
-            item.classList.toggle('checked', saved === '1');
+      const morningIds = ['diet_item_07am', 'diet_item_08am', 'diet_item_09am', 'diet_item_11am'];
+      
+      for (let id of morningIds) {
+        const element = document.getElementById(id);
+        if (element) {
+          if (mode === 'martes') {
+            element.classList.add('hospital-na');
+          } else {
+            element.classList.remove('hospital-na');
           }
         }
       }
-    }
-
-    // DIETA LOGIC
-    function setDietDayMode(mode) {
-      document.getElementById('btnDietNormal').classList.toggle('active', mode === 'normal');
-      document.getElementById('btnDietDomingo').classList.toggle('active', mode === 'domingo');
-
-      document.getElementById('dietNormalContent').style.display = mode === 'normal' ? 'block' : 'none';
-      document.getElementById('dietDomingoContent').style.display = mode === 'domingo' ? 'block' : 'none';
     }
 
     // WATER TRACKER LOGIC
@@ -1974,8 +1975,6 @@
     function toggleWaterGlass(num) {
       const glassBtn = document.getElementById('glass_' + num);
       
-      // If clicking a glass that is active, and it is the highest active glass, we toggle it off.
-      // Otherwise we activate all glasses up to 'num'.
       if (glassBtn.classList.contains('active') && (num === waterGlasses)) {
         waterGlasses = num - 1;
       } else {
@@ -1987,7 +1986,6 @@
     }
 
     function updateWaterUI() {
-      // Update glass buttons
       for (let i = 1; i <= 10; i++) {
         const btn = document.getElementById('glass_' + i);
         if (i <= waterGlasses) {
@@ -1997,7 +1995,6 @@
         }
       }
 
-      // Update counter and bar
       document.getElementById('waterCounter').innerText = `${waterGlasses} / 10 Vasos`;
       const fillPercentage = Math.min((waterGlasses / 10) * 100, 100);
       document.getElementById('waterProgress').style.width = fillPercentage + '%';
@@ -2015,7 +2012,6 @@
       updateWaterUI();
     }
 
-    // HELPER FUNCTIONS
     function getTodayDateKey() {
       const today = new Date();
       return today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
