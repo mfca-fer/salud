@@ -298,99 +298,324 @@
       color: var(--text-main);
     }
 
-    /* MEDICAMENTOS STYLING */
-    .med-day-simulator {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-      background: rgba(18, 18, 23, 0.3);
-      padding: 10px;
+    .alert-body p {
+      margin-bottom: 6px;
+    }
+
+    .alert-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* APPOINTMENT ALERT */
+    .appointment-alert {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(79, 70, 229, 0.05) 100%);
+      border: 1px solid var(--warning);
       border-radius: 12px;
-      border: 1px solid var(--border-color);
-    }
-
-    .day-selector-btn {
-      background: transparent;
-      border: 1px solid var(--border-color);
-      color: var(--text-muted);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      cursor: pointer;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--warning);
       font-weight: 600;
-      transition: all 0.2s;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.1);
+      animation: pulse-border-warning 2.5s infinite;
     }
 
-    .day-selector-btn:hover {
-      background: rgba(255, 255, 255, 0.05);
+    @keyframes pulse-border-warning {
+      0% { border-color: rgba(245, 158, 11, 0.4); }
+      50% { border-color: rgba(245, 158, 11, 0.9); }
+      100% { border-color: rgba(245, 158, 11, 0.4); }
+    }
+
+    /* DATE STRIP SELECTOR */
+    .date-strip-outer {
+      display: flex;
+      align-items: center;
+      position: relative;
+      margin-bottom: 20px;
+      background: rgba(18, 18, 23, 0.4);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 8px;
+      gap: 6px;
+    }
+
+    .date-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      flex-grow: 1;
+      scrollbar-width: none; /* Firefox */
+      padding: 4px 0;
+    }
+
+    .date-strip::-webkit-scrollbar {
+      display: none; /* Chrome/Safari */
+    }
+
+    .date-strip-arrow {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(39, 39, 42, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--text-main);
+      font-size: 1.3rem;
+      user-select: none;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .date-strip-arrow:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .date-card {
+      flex: 0 0 auto;
+      width: 95px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 8px;
+      background: rgba(24, 24, 27, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      user-select: none;
+    }
+
+    .date-card:hover {
+      border-color: #3f3f46;
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .date-card.active {
+      background: linear-gradient(135deg, var(--primary) 0%, #312e81 100%);
+      border-color: var(--primary);
+      box-shadow: 0 4px 15px rgba(79, 70, 229, 0.35);
+    }
+
+    .date-card.active .date-num {
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+    }
+
+    .date-card.today {
+      border: 1.5px solid var(--secondary);
+    }
+
+    .date-card.today::after {
+      content: 'Hoy';
+      position: absolute;
+      top: -6px;
+      background: var(--secondary);
+      color: black;
+      font-size: 0.55rem;
+      font-weight: 800;
+      padding: 0 6px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .date-day {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .date-card.active .date-day {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .date-num {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
       color: var(--text-main);
     }
 
-    .day-selector-btn.active {
-      background: rgba(6, 182, 212, 0.1);
-      border-color: var(--secondary);
+    .date-postop {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .date-card.active .date-postop {
       color: var(--secondary);
     }
 
-    .med-group {
+    .date-phase-dot {
+      margin-top: 4px;
+      font-size: 0.55rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(39, 39, 42, 0.9);
+      color: var(--text-muted);
+      font-weight: bold;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .date-card.active .date-phase-dot {
+      background: rgba(255, 255, 255, 0.25);
+      color: white;
+    }
+
+    /* UNIFIED TIMELINE */
+    .unified-timeline {
+      position: relative;
+      padding-left: 24px;
+      margin-top: 24px;
+    }
+
+    .unified-timeline::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 5px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--secondary), var(--primary), var(--secondary));
+    }
+
+    .timeline-item {
+      position: relative;
       margin-bottom: 24px;
+      transition: all 0.3s ease;
     }
 
-    .med-group-header {
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--secondary);
-      margin-bottom: 12px;
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      top: 16px;
+      left: -24px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--secondary);
+      border: 2px solid var(--bg-card);
+      box-shadow: 0 0 10px var(--secondary);
+      transition: all 0.3s;
+      z-index: 2;
+    }
+
+    .timeline-item.completed::before {
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+    }
+
+    .timeline-item.hospital-na {
+      opacity: 0.45;
+    }
+
+    .timeline-item.hospital-na::before {
+      background: var(--text-muted);
+      box-shadow: none;
+    }
+
+    .timeline-header {
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      margin-bottom: 8px;
     }
 
-    .med-group-header::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(to right, rgba(6, 182, 212, 0.3), transparent);
+    .timeline-time-badge {
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid var(--secondary);
+      color: var(--secondary);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .med-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
+    .timeline-item.hospital-na .timeline-time-badge {
+      background: rgba(39, 39, 42, 0.6);
+      border-color: var(--border-color);
+      color: var(--text-muted);
     }
 
-    @media (min-width: 768px) {
-      .med-list {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .med-item {
-      background: rgba(24, 24, 27, 0.5);
+    .timeline-status {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(39, 39, 42, 0.6);
+      color: var(--text-muted);
       border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 16px;
-      display: flex;
-      gap: 12px;
-      position: relative;
+    }
+
+    .timeline-item.completed .timeline-status {
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--success);
+      border-color: rgba(16, 185, 129, 0.2);
+    }
+
+    .timeline-card {
+      background: rgba(18, 18, 23, 0.75);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px 20px;
       transition: all 0.3s;
+      backdrop-filter: blur(5px);
+    }
+
+    .timeline-card:hover {
+      border-color: #3f3f46;
+      background: var(--bg-card-hover);
+    }
+
+    .timeline-item.hospital-na .timeline-card {
+      border-style: dashed;
+      background: rgba(39, 39, 42, 0.12);
+    }
+
+    .timeline-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(39, 39, 42, 0.3);
       cursor: pointer;
     }
 
-    .med-item:hover {
-      background: var(--bg-card-hover);
-      border-color: #3f3f46;
+    .checklist-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
     }
 
-    .med-checkbox-container {
+    .checklist-checkbox-container {
       display: flex;
-      align-items: flex-start;
-      margin-top: 2px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 3px;
     }
 
-    .med-checkbox {
+    .checklist-checkbox {
       appearance: none;
       width: 20px;
       height: 20px;
@@ -405,193 +630,51 @@
       flex-shrink: 0;
     }
 
-    .med-checkbox:checked {
+    .checklist-checkbox:checked {
       background-color: var(--success);
       border-color: var(--success);
     }
 
-    .med-checkbox:checked::after {
+    .checklist-checkbox:checked::after {
       content: '✓';
       color: #fff;
       font-size: 12px;
       font-weight: bold;
     }
 
-    .med-info {
-      flex: 1;
+    .checklist-content {
+      flex-grow: 1;
     }
 
-    .med-name {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.05rem;
+    .checklist-label {
+      font-size: 0.98rem;
       font-weight: 600;
       color: var(--text-main);
-      margin-bottom: 2px;
-      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
     }
 
-    .med-item.checked .med-name {
+    .checklist-checkbox:checked ~ .checklist-content .checklist-label {
       text-decoration: line-through;
       color: var(--text-muted);
     }
 
-    .med-dose {
-      font-size: 0.85rem;
-      color: var(--secondary);
-      margin-bottom: 6px;
-      font-weight: 500;
-    }
-
-    .med-item.checked .med-dose {
+    .checklist-meta {
+      font-size: 0.82rem;
       color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.4;
     }
 
-    .med-instruction {
-      font-size: 0.8rem;
-      color: var(--text-muted);
+    .checklist-checkbox:checked ~ .checklist-content .checklist-meta {
+      color: rgba(161, 161, 170, 0.45);
     }
 
-    .med-source {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      font-size: 0.65rem;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: rgba(39, 39, 42, 0.8);
-      color: var(--text-muted);
-      border: 1px solid var(--border-color);
-    }
-
-    .med-item.suspended {
-      opacity: 0.4;
-      pointer-events: none;
-      border: 1px solid var(--danger);
-      background: rgba(239, 68, 68, 0.02);
-    }
-
-    .med-item.suspended::after {
-      content: 'SUSPENDIDO EL DOMINGO 14';
-      position: absolute;
-      inset: 0;
-      background: rgba(9, 9, 11, 0.7);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--danger);
-      font-weight: bold;
-      font-size: 0.8rem;
-      letter-spacing: 1px;
-    }
-
-    /* DIETA PRE QUIRURGICA STYLING */
-    .diet-header-block {
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(79, 70, 229, 0.05) 100%);
-      border: 1px solid rgba(6, 182, 212, 0.3);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 24px;
-    }
-
-    .diet-day-toggle {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .diet-toggle-btn {
-      flex: 1;
-      background: rgba(18, 18, 23, 0.6);
-      border: 1px solid var(--border-color);
-      color: var(--text-muted);
-      padding: 12px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-family: 'Outfit', sans-serif;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: all 0.3s;
-    }
-
-    .diet-toggle-btn.active {
-      background: linear-gradient(135deg, var(--secondary) 0%, #164e63 100%);
-      border-color: var(--secondary);
-      color: white;
-      box-shadow: 0 4px 15px rgba(6, 182, 212, 0.2);
-    }
-
-    .diet-timeline {
-      position: relative;
-      padding-left: 20px;
-    }
-
-    .diet-timeline::before {
-      content: '';
-      position: absolute;
-      top: 5px;
-      left: 4px;
-      bottom: 5px;
-      width: 2px;
-      background: linear-gradient(to bottom, var(--secondary), var(--primary));
-    }
-
-    .diet-time-item {
-      position: relative;
-      margin-bottom: 24px;
-    }
-
-    .diet-time-item::before {
-      content: '';
-      position: absolute;
-      top: 6px;
-      left: -20px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--secondary);
-      border: 2px solid var(--bg-card);
-      box-shadow: 0 0 10px var(--secondary);
-    }
-
-    .diet-time-hour {
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--secondary);
-      margin-bottom: 4px;
-    }
-
-    .diet-time-card {
-      background: rgba(24, 24, 27, 0.6);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 14px 18px;
-    }
-
-    .diet-time-title {
+    .checklist-icon {
       font-size: 1.05rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text-main);
-    }
-
-    .diet-time-desc {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .diet-time-desc strong {
-      color: var(--text-main);
-    }
-
-    .diet-rule-box {
-      border-left: 3px solid var(--primary);
-      background: rgba(79, 70, 229, 0.05);
-      padding: 10px 14px;
-      margin-top: 10px;
-      border-radius: 0 8px 8px 0;
-      font-size: 0.85rem;
+      flex-shrink: 0;
     }
 
     /* WATER TRACKER */
@@ -600,7 +683,7 @@
       border: 1px solid rgba(6, 182, 212, 0.2);
       border-radius: 16px;
       padding: 20px;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     .water-header {
@@ -992,13 +1075,13 @@
 
     <!-- TAB NAVIGATION -->
     <nav class="tabs-nav">
-      <button class="tab-btn active" onclick="switchTab('medicamentos', this)">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
-        Medicamentos
+      <button class="tab-btn active" onclick="switchTab('calendario', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Calendario Diario
       </button>
-      <button class="tab-btn" onclick="switchTab('dieta', this)">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-        Dieta
+      <button class="tab-btn" onclick="switchTab('pautas', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Pautas y Citas
       </button>
       <button class="tab-btn" onclick="switchTab('examenes', this)">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
@@ -1007,352 +1090,124 @@
     </nav>
 
     <!-- ============================================== -->
-    <!-- TAB: MEDICAMENTOS                              -->
+    <!-- TAB: CALENDARIO DIARIO                         -->
     <!-- ============================================== -->
-    <div id="medicamentos" class="tab-content active">
+    <div id="calendario" class="tab-content active">
       
-      <!-- Regla de Oro Banner -->
-      <div class="alert-card" id="goldRuleAlert">
-        <div class="alert-header" style="color: var(--danger); border-color: rgba(239, 68, 68, 0.4);">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          ⚠️ REGLA DE ORO PARA EL POSTOPERATORIO
+      <!-- Date Selector strip -->
+      <div class="date-strip-outer">
+        <button class="date-strip-arrow" onclick="scrollDateStrip(-1)">‹</button>
+        <div class="date-strip" id="dateStrip">
+          <!-- Dynamic dates inserted here -->
         </div>
-        <div class="alert-body">
-          <p>Tu nuevo estómago tiene una capacidad máxima de 100 ml. <strong>QUEDA ESTRICTAMENTE PROHIBIDO TOMAR PASTILLAS ENTERAS</strong>.</p>
-          <p style="margin-top: 8px; color: var(--warning); font-weight: 600;">Cualquier medicación que tomes debe ser abierta (si es cápsula), triturada o cortada en 6 a 8 trozos muy pequeños para evitar dolor o dificultad de paso.</p>
+        <button class="date-strip-arrow" onclick="scrollDateStrip(1)">›</button>
+      </div>
+
+      <!-- Current Selection Dashboard info -->
+      <div class="card" id="dayDashboardBanner" style="background: linear-gradient(135deg, rgba(79, 70, 229, 0.08) 0%, rgba(6, 182, 212, 0.05) 100%); border-color: rgba(79, 70, 229, 0.25);">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <h2 id="dashboardDateTitle" style="font-family:'Outfit'; font-size: 1.4rem; color: white;">Cargando...</h2>
+            <p id="dashboardPhaseText" style="color: var(--secondary); font-size: 0.95rem; font-weight: 600; margin-top: 4px;"></p>
+          </div>
+          <span id="dashboardPostopBadge" class="badge badge-normal" style="font-size: 0.85rem; padding: 4px 10px;">Cargando...</span>
         </div>
       </div>
 
-      <!-- MEDICAMENTOS ACTIVOS -->
-      <div class="med-group">
-        <h3 class="med-group-header">Medicación Activa en Casa (Confirmar con el doctor)</h3>
-        <div class="med-list">
-          <!-- Omacor -->
-          <div class="med-item" onclick="toggleMedCheckbox('med_omacor')" id="card_med_omacor">
-            <div class="med-checkbox-container">
-              <input type="checkbox" class="med-checkbox" id="med_omacor" onclick="event.stopPropagation(); saveMedState('med_omacor')">
-            </div>
-            <div class="med-info">
-              <div class="med-name">Omacor (Omega-3 Concentrado)</div>
-              <div class="med-dose">Toma: Después del Almuerzo</div>
-              <div class="med-instruction">
-                <span style="color: var(--warning); font-weight: 600;">⚠️ IMPORTANTE:</span> Preguntar al doctor en el hospital cómo tomar este fármaco (es una cápsula de gel/aceite).
-              </div>
-            </div>
-            <span class="med-source">Cardióloga</span>
-          </div>
+      <!-- Medical Appointments Banner -->
+      <div id="appointmentAlertContainer"></div>
 
-          <!-- Recolmax -->
-          <div class="med-item" onclick="toggleMedCheckbox('med_recolmax')" id="card_med_recolmax">
-            <div class="med-checkbox-container">
-              <input type="checkbox" class="med-checkbox" id="med_recolmax" onclick="event.stopPropagation(); saveMedState('med_recolmax')">
-            </div>
-            <div class="med-info">
-              <div class="med-name">RECOLMAX 20-10 mg (Rosuvastatina/Ezetimiba)</div>
-              <div class="med-dose">Toma: 09:00 PM</div>
-              <div class="med-instruction">
-                <span style="color: var(--warning); font-weight: 600;">⚠️ IMPORTANTE:</span> Cortar/triturar en 6-8 trozos pequeños. Confirmar si se retoma el martes.
-              </div>
-            </div>
-            <span class="med-source">Cardióloga</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- MEDICAMENTOS SUSPENDIDOS (REGLA 15 DÍAS) -->
-      <div class="med-group">
-        <h3 class="med-group-header" style="color: var(--text-muted); font-size: 0.85rem;">Suplementos en Pausa (Retomar a los 15 días post-op - aprox. 30 de Junio)</h3>
-        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px; font-style: italic;">
-          Según el manual de la cirugía, el estómago debe descansar de vitaminas durante las primeras 2 semanas para enfocarse en líquidos y proteínas.
-        </p>
-        <div class="med-list" style="opacity: 0.5;">
-          <!-- Biotina AM -->
-          <div class="med-item" style="pointer-events: none; border-color: var(--border-color);">
-            <div class="med-info">
-              <div class="med-name" style="text-decoration: line-through;">Biotina + Calcio + Magnesio + Zinc (AM)</div>
-              <div class="med-dose">Toma: 08:00 AM</div>
-            </div>
-            <span class="med-source">Cirujano</span>
-          </div>
-
-          <!-- Ácido Fólico AM -->
-          <div class="med-item" style="pointer-events: none; border-color: var(--border-color);">
-            <div class="med-info">
-              <div class="med-name" style="text-decoration: line-through;">Ácido Fólico 5 mg (AM)</div>
-              <div class="med-dose">Toma: 08:00 AM</div>
-            </div>
-            <span class="med-source">Cirujano</span>
-          </div>
-
-          <!-- Omega AM -->
-          <div class="med-item" style="pointer-events: none; border-color: var(--border-color);">
-            <div class="med-info">
-              <div class="med-name" style="text-decoration: line-through;">Omega (Suplemento)</div>
-              <div class="med-dose">Toma: 09:00 AM</div>
-            </div>
-            <span class="med-source">Cirujano</span>
-          </div>
-
-          <!-- Vitamina C AM -->
-          <div class="med-item" style="pointer-events: none; border-color: var(--border-color);">
-            <div class="med-info">
-              <div class="med-name" style="text-decoration: line-through;">Vitamina C en Polvo</div>
-              <div class="med-dose">Toma: 10:00 AM</div>
-            </div>
-            <span class="med-source">Cirujano</span>
-          </div>
-
-          <!-- Biotina PM -->
-          <div class="med-item" style="pointer-events: none; border-color: var(--border-color);">
-            <div class="med-info">
-              <div class="med-name" style="text-decoration: line-through;">Biotina + Calcio + Magnesio + Zinc (PM)</div>
-              <div class="med-dose">Toma: 08:00 PM</div>
-            </div>
-            <span class="med-source">Cirujano</span>
-          </div>
-
-          <!-- Ácido Fólico PM -->
-          <div class="med-item" style="pointer-events: none; border-color: var(--border-color);">
-            <div class="med-info">
-              <div class="med-name" style="text-decoration: line-through;">Ácido Fólico 5 mg (PM)</div>
-              <div class="med-dose">Toma: 08:00 PM</div>
-            </div>
-            <span class="med-source">Cirujano</span>
-          </div>
-
-          <!-- Hidroferol -->
-          <div class="med-item" style="pointer-events: none; border-color: var(--border-color);">
-            <div class="med-info">
-              <div class="med-name" style="text-decoration: line-through;">Hidroferol 0.2166 mg</div>
-              <div class="med-dose">Frecuencia: Semanal</div>
-            </div>
-            <span class="med-source">Cirujano</span>
-          </div>
-
-          <!-- Keutral -->
-          <div class="med-item" style="pointer-events: none; border-color: var(--border-color);">
-            <div class="med-info">
-              <div class="med-name" style="text-decoration: line-through;">Keutral 10.000 UI (Ampollas)</div>
-              <div class="med-dose">Frecuencia: Cada 3 semanas</div>
-            </div>
-            <span class="med-source">Cirujano</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- ============================================== -->
-    <!-- TAB: DIETA                                     -->
-    <!-- ============================================== -->
-    <div id="dieta" class="tab-content">
-      
-      <!-- Water tracker card -->
+      <!-- Water Tracker for the Selected Day -->
       <div class="water-tracker">
         <div class="water-header">
           <div class="water-title">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-11-7-11S5 10.7 5 15a7 7 0 0 0 7 7z"/></svg>
-            Meta de Hidratación: 2 a 3 Litros Diarios
+            Meta de Hidratación: 2 a 3 Litros Diarios (Sorbos pequeños)
           </div>
           <div class="water-counter" id="waterCounter">0 / 10 Vasos</div>
         </div>
         <div class="water-progress-bar">
           <div class="water-progress-fill" id="waterProgress"></div>
         </div>
-        <div class="water-grid">
-          <button class="glass-btn" onclick="toggleWaterGlass(1)" id="glass_1"><svg width="14" height="16" viewBox="0 0 24 24"><path d="M18 2H6L4 22h16L18 2Z"/></svg>1</button>
-          <button class="glass-btn" onclick="toggleWaterGlass(2)" id="glass_2"><svg width="14" height="16" viewBox="0 0 24 24"><path d="M18 2H6L4 22h16L18 2Z"/></svg>2</button>
-          <button class="glass-btn" onclick="toggleWaterGlass(3)" id="glass_3"><svg width="14" height="16" viewBox="0 0 24 24"><path d="M18 2H6L4 22h16L18 2Z"/></svg>3</button>
-          <button class="glass-btn" onclick="toggleWaterGlass(4)" id="glass_4"><svg width="14" height="16" viewBox="0 0 24 24"><path d="M18 2H6L4 22h16L18 2Z"/></svg>4</button>
-          <button class="glass-btn" onclick="toggleWaterGlass(5)" id="glass_5"><svg width="14" height="16" viewBox="0 0 24 24"><path d="M18 2H6L4 22h16L18 2Z"/></svg>5</button>
-          <button class="glass-btn" onclick="toggleWaterGlass(6)" id="glass_6"><svg width="14" height="16" viewBox="0 0 24 24"><path d="M18 2H6L4 22h16L18 2Z"/></svg>6</button>
-          <button class="glass-btn" onclick="toggleWaterGlass(7)" id="glass_7"><svg width="14" height="16" viewBox="0 0 24 24"><path d="M18 2H6L4 22h16L18 2Z"/></svg>7</button>
-          <button class="glass-btn" onclick="toggleWaterGlass(8)" id="glass_8"><svg width="14" height="16" viewBox="0 0 24 24"><path d="M18 2H6L4 22h16L18 2Z"/></svg>8</button>
-          <button class="glass-btn" onclick="toggleWaterGlass(9)" id="glass_9"><svg width="14" height="16" viewBox="0 0 24 24"><path d="M18 2H6L4 22h16L18 2Z"/></svg>9</button>
-          <button class="glass-btn" onclick="toggleWaterGlass(10)" id="glass_10"><svg width="14" height="16" viewBox="0 0 24 24"><path d="M18 2H6L4 22h16L18 2Z"/></svg>10</button>
+        <div class="water-grid" id="waterGridContainer">
+          <!-- Glasses dynamically rendered -->
         </div>
-        <p style="font-size:0.75rem; color: var(--text-muted); margin-top:8px; text-align:center;">Cada vaso equivale a aprox. 250ml. Evita tomar líquidos muy rápido (toma a sorbos).</p>
+        <p style="font-size:0.75rem; color: var(--text-muted); margin-top:8px; text-align:center;">Cada vaso equivale a 250ml. Prohibido usar sorbete. Capacidad gástrica máx: 100ml por sorbo/toma.</p>
       </div>
 
-      <!-- Reglas Vitales de Alimentación -->
-      <div class="alert-card" id="rulesForCaregivers" style="border-color: var(--secondary); background: linear-gradient(135deg, rgba(6, 182, 212, 0.08) 0%, rgba(79, 70, 229, 0.05) 100%); margin-bottom: 24px;">
-        <div class="alert-header" style="color: var(--secondary);">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-11-7-11S5 10.7 5 15a7 7 0 0 0 7 7z"/></svg>
-          📋 REGLAS VITALES DE ALIMENTACIÓN (Cuidado del Paciente)
+      <!-- Chronological Unified Timeline -->
+      <div class="unified-timeline" id="timelineContainer">
+        <!-- Dynamic timeline entries -->
+      </div>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- TAB: PAUTAS Y CITAS                            -->
+    <!-- ============================================== -->
+    <div id="pautas" class="tab-content">
+      
+      <!-- Regla de Oro (Medicación) -->
+      <div class="alert-card">
+        <div class="alert-header">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          ⚠️ REGLAS MÉDICAS ESTRICTAS (NO NEGOCIABLES)
         </div>
         <div class="alert-body">
-          <ul style="list-style-type: none; display: flex; flex-direction: column; gap: 8px; padding-left: 0; font-size: 0.9rem;">
-            <li>🥄 <strong>Cuchara de bebé:</strong> El paciente debe comer únicamente con cuchara pequeña de bebé.</li>
-            <li>📏 <strong>Porción máxima:</strong> Cada tiempo de comida debe ser de <strong>máximo 150 ml</strong> (menos de la mitad de un vaso). Si el paciente se llena antes, debe parar de inmediato.</li>
-            <li>🕸️ <strong>Cernido ultra fino:</strong> Todo debe estar perfectamente colado con malla fina o lienzo. Cero residuos, fibra, bagazo o pepas.</li>
-            <li>🌡️ <strong>Temperatura controlada:</strong> Debe estar tibio o a temperatura ambiente (nada hirviendo ni congelado).</li>
-            <li>🚫 <strong>Sin sorbetes (pajitas):</strong> Prohibido usar sorbetes, ya que introducen aire en el estómago y causan gases y cólicos.</li>
+          <ul style="list-style-type: none; display: flex; flex-direction: column; gap: 8px; padding-left: 0; font-size: 0.95rem;">
+            <li>📏 <strong>Capacidad gástrica actual:</strong> Máximo <strong>100 ml</strong> por comida o toma. No superar este límite por ningún motivo.</li>
+            <li>🥄 <strong>Ingesta a sorbos:</strong> Consumir todo a sorbos muy pequeños y pausados. Usar obligatoriamente cuchara de bebé.</li>
+            <li>🚫 <strong>Prohibido sorbetes/pajitas:</strong> Su uso introduce aire al estómago provocando gases, cólicos y dolor.</li>
+            <li>💊 <strong>Pastillas trituradas:</strong> PROHIBIDO tomar pastillas enteras. Toda pastilla debe ser triturada o cortada en 6 u 8 pedazos muy pequeños (excepto las sublinguales).</li>
+            <li>🕒 <strong>Gastril en estómago vacío:</strong> Se toma cada 6 horas y requiere tener el estómago vacío (tomar 1 hora antes o 1 hora después de cualquier comida). Horarios fijos: 05:30 AM, 11:30 AM, 17:30 PM y 23:30 PM.</li>
+            <li>🥤 <strong>Proteína WHEY muy despacio:</strong> Demorar entre 30 a 45 minutos por toma de proteína.</li>
           </ul>
         </div>
       </div>
 
-      <!-- Toggle diet phase -->
-      <div class="diet-day-toggle">
-        <button class="diet-toggle-btn active" id="btnDietMartes" onclick="setDietDayMode('martes')">
-          Martes 16 Jun (Retorno a Casa)
-        </button>
-        <button class="diet-toggle-btn" id="btnDietCompleto" onclick="setDietDayMode('completo')">
-          Miércoles a Domingo (Rutina Completa)
-        </button>
+      <!-- Recordatorio de Citas -->
+      <div class="card" style="border-color: var(--warning programada);">
+        <div class="card-title-container">
+          <div class="card-title" style="color: var(--warning);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Citas Médicas Programadas
+          </div>
+        </div>
+        <div class="finding-desc">
+          <ul style="display: flex; flex-direction: column; gap: 10px;">
+            <li>📅 <strong>Viernes 20 de junio - 12:00 PM:</strong> Cita de Control Médico postoperatorio.</li>
+            <li>📅 <strong>Miércoles 24 de junio - 15:30 PM:</strong> Cita de Control Médico postoperatorio.</li>
+          </ul>
+        </div>
       </div>
 
-      <!-- DIETA POSTOPERATORIA CONTENT -->
-      <div id="dietPostopContent">
-        <div class="diet-header-block">
-          <h3 style="color: var(--secondary); margin-bottom: 6px; font-family:'Outfit';">Líquidos Claros y Nutritivos (1ª Semana Post-Op)</h3>
-          <p style="font-size:0.9rem; color: var(--text-main);">Fase de adaptación gástrica postoperatoria. Cuidado estricto del volumen por porción.</p>
+      <!-- Fases de Alimentación -->
+      <div class="card">
+        <div class="card-title-container">
+          <div class="card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            Fases de Alimentación (Próximos 15 días)
+          </div>
         </div>
-
-        <div class="diet-timeline">
-          <!-- 07:00 AM -->
-          <div class="diet-time-item" id="diet_item_07am">
-            <div class="diet-time-hour">07:00 AM</div>
-            <div class="diet-time-card">
-              <div class="diet-time-title">Desayuno: Yogurt Griego</div>
-              <div class="diet-time-desc">
-                <p><strong>Cantidad:</strong> 1/2 taza (máximo 120 ml).</p>
-                <div class="diet-rule-box">
-                  <strong>Preparación:</strong> Servir yogurt griego natural, descremado y sin azúcar. Batirlo enérgicamente con una cucharilla dentro de la taza para romper su consistencia y dejarlo completamente líquido y fluido antes de consumir.
-                </div>
-              </div>
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="finding-block">
+            <div class="finding-title" style="color: var(--secondary)">Fase 1: Líquidos Claros (Hasta el lunes 22 de junio)</div>
+            <div class="finding-desc" style="margin-top: 6px;">
+              <p><strong>Textura:</strong> Todo estrictamente líquido, colado finamente (cernido), sin grumos ni residuos.</p>
+              <p style="margin-top: 4px;"><strong>Alimentos permitidos:</strong> Caldos desgrasados cernidos (solo el agua de pollo/pescado/res), proteína WHEY, yogurt griego/natural bebible sin azúcar (licuado puro), gelatina light, suero oral, té/infusiones tibias, jugos cernidos 2 veces (tomate de árbol/zanahoria, manzana).</p>
             </div>
           </div>
-
-          <!-- 08:00 AM -->
-          <div class="diet-time-item" id="diet_item_08am">
-            <div class="diet-time-hour">08:00 AM</div>
-            <div class="diet-time-card">
-              <div class="diet-time-title">Hidratación: Té de Menta</div>
-              <div class="diet-time-desc">
-                <p><strong>Cantidad:</strong> 1/2 taza (90 ml a 100 ml).</p>
-                <div class="diet-rule-box">
-                  <strong>Preparación:</strong> Hervir agua y colocar una bolsita de té de menta o unas hojas frescas bien lavadas. Dejar reposar hasta que esté tibio. Endulzar únicamente con 2 o 3 gotas de Stevia o Splenda (no usar azúcar). Cernir si se usaron hojas.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 09:00 AM -->
-          <div class="diet-time-item" id="diet_item_09am">
-            <div class="diet-time-hour">09:00 AM</div>
-            <div class="diet-time-card">
-              <div class="diet-time-title">Jugo Combinado: Tomate de Árbol y Zanahoria (Filtrado)</div>
-              <div class="diet-time-desc">
-                <p><strong>Cantidad:</strong> 1/2 vaso (máximo 120 ml).</p>
-                <div class="diet-rule-box">
-                  <strong>Preparación:</strong> Licuar tomate de árbol pelado y un trozo de zanahoria con abundante agua filtrada (no usar extractor). Colar el jugo resultante por un colador ultra fino o gasa <strong>dos veces consecutivas</strong>. Debe quedar totalmente traslúcido.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 11:00 AM -->
-          <div class="diet-time-item" id="diet_item_11am">
-            <div class="diet-time-hour">11:00 AM</div>
-            <div class="diet-time-card">
-              <div class="diet-time-title">Refuerzo de Proteína: Whey Protein</div>
-              <div class="diet-time-desc">
-                <p><strong>Cantidad:</strong> 1 vaso y medio de agua con la dosis indicada de proteína.</p>
-                <div class="diet-rule-box">
-                  <strong>Preparación:</strong> Mezclar el polvo de proteína WHEY en agua fría o al ambiente. Agitar muy bien hasta que se disuelva por completo sin grumos. Tomar muy despacio, a sorbos pequeños, a lo largo de 30 a 45 minutos.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 12:00 PM -->
-          <div class="diet-time-item" id="diet_item_12pm">
-            <div class="diet-time-hour">12:00 PM</div>
-            <div class="diet-time-card">
-              <div class="diet-time-title">Almuerzo: Caldo de Pollo con Verduras (Solo Líquido)</div>
-              <div class="diet-time-desc">
-                <p><strong>Cantidad:</strong> 1/2 taza (120 ml).</p>
-                <div class="diet-rule-box">
-                  <strong>Preparación:</strong> Cocinar pechuga de pollo limpia (sin piel), espinaca fresca, una rama de apio, media cebolla entera y una pizca de sal. Pasar por colador fino. Tomar solo el agua limpia resultante.
-                  <br><strong style="color: var(--secondary)">Nota de preparación:</strong> Guardar el pollo para consumo familiar y reservar obligatoriamente la espinaca cocida para la tarde (15:00 PM).
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 13:00 PM -->
-          <div class="diet-time-item" id="diet_item_13pm">
-            <div class="diet-time-hour">13:00 PM</div>
-            <div class="diet-time-card">
-              <div class="diet-time-title">Suplemento Médico: Proteína Maximum</div>
-              <div class="diet-time-desc">
-                <p><strong>Cantidad:</strong> Tomar a voluntad y tolerancia en este espacio.</p>
-                <div class="diet-rule-box">
-                  <strong>Preparación:</strong> Disolver la proteína líquida MAXIMUM indicada por el doctor en agua limpia y tomar lentamente a sorbos pequeños.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 14:00 PM -->
-          <div class="diet-time-item" id="diet_item_14pm">
-            <div class="diet-time-hour">14:00 PM</div>
-            <div class="diet-time-card">
-              <div class="diet-time-title">Batido de Fruta: Manzana con Leche Descremada y Deslactosada</div>
-              <div class="diet-time-desc">
-                <p><strong>Cantidad:</strong> 1/2 taza (120 ml).</p>
-                <div class="diet-rule-box">
-                  <strong>Preparación:</strong> Pelar y descorazonar media manzana (hervirla previamente unos minutos para ablandarla). Licuar con 1/2 taza de leche descremada y deslactosada junto con 2 gotas de edulcorante. Pasar el batido por el colador fino.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 15:00 PM -->
-          <div class="diet-time-item" id="diet_item_15pm">
-            <div class="diet-time-hour">15:00 PM</div>
-            <div class="diet-time-card">
-              <div class="diet-time-title">Tarde: Crema Líquida de Espinaca (Sin Lácteos)</div>
-              <div class="diet-time-desc">
-                <p><strong>Cantidad:</strong> 1/2 taza (120 ml).</p>
-                <div class="diet-rule-box">
-                  <strong>Preparación:</strong> Tomar la espinaca bien cocida reservada del almuerzo. Licuarla con un poco del mismo caldo de pollo. Pasar por el colador fino para retirar venas o fibras. Debe quedar sedosa y completamente líquida (sin añadir leche, papas ni mantequilla).
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 18:00 PM -->
-          <div class="diet-time-item" id="diet_item_18pm">
-            <div class="diet-time-hour">18:00 PM</div>
-            <div class="diet-time-card">
-              <div class="diet-time-title">Snack de la Tarde: Whey Protein</div>
-              <div class="diet-time-desc">
-                <p><strong>Cantidad:</strong> 1 vaso y medio de agua con dosis de proteína.</p>
-                <div class="diet-rule-box">
-                  <strong>Preparación:</strong> Disolver el polvo WHEY en el agua, asegurando cero grumos, y tomar muy despacio a sorbos pequeños.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 20:00 PM -->
-          <div class="diet-time-item" id="diet_item_20pm">
-            <div class="diet-time-hour">20:00 PM</div>
-            <div class="diet-time-card">
-              <div class="diet-time-title">Cena: Yogurt Griego</div>
-              <div class="diet-time-desc">
-                <p><strong>Cantidad:</strong> 1/2 taza (120 ml).</p>
-                <div class="diet-rule-box">
-                  <strong>Preparación:</strong> Repetir el proceso del desayuno. Servir yogurt griego natural descremado y sin azúcar, batirlo muy bien para licuar su consistencia y consumir templado o a temperatura ambiente.
-                </div>
-              </div>
+          <div class="finding-block">
+            <div class="finding-title" style="color: var(--primary)">Fase 2: Dieta Licuada (Del martes 23 de junio al lunes 29 de junio)</div>
+            <div class="finding-desc" style="margin-top: 6px;">
+              <p><strong>Textura:</strong> Todo licuado y obligatoriamente cernido (colado).</p>
+              <p style="margin-top: 4px;"><strong>Alimentos permitidos:</strong> Yogurt licuado con fruta (guineo o papaya) y colado, avena licuada y colada. Sopas licuadas y cernidas (ej. pollo con papa, zapallo y vainitas). Continúa la proteína WHEY.</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Prohibiciones -->
+      <!-- Alimentos Prohibidos -->
       <div class="card prohibited-card">
         <div class="card-title-container">
           <div class="card-title prohibited-title">
@@ -1362,15 +1217,76 @@
         </div>
         <div style="font-size: 0.85rem; color: var(--text-muted)">
           <ul style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-            <li>🚫 Bebidas deportivas comerciales con azúcar (Gatorade, Powerade, etc.)</li>
+            <li>🚫 Bebidas deportivas comerciales con azúcar</li>
             <li>🚫 Bebidas gaseosas o agua con gas</li>
-            <li>🚫 Jugos espesos con pulpa o batidos</li>
-            <li>🚫 Lácteos enteros o yogures con frutas/cereales</li>
+            <li>🚫 Jugos espesos con pulpa o batidos con bagazo</li>
+            <li>🚫 Lácteos enteros o yogures con azúcar/cereales</li>
             <li>🚫 Alimentos sólidos de cualquier tipo</li>
             <li>🚫 Edulcorantes calóricos o azúcar común</li>
           </ul>
         </div>
       </div>
+
+      <!-- Detalle de Receta de Alta (Medicamentos) -->
+      <div class="card">
+        <div class="card-title-container">
+          <div class="card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+            Receta de Alta y Medicamentos (Duración Completa)
+          </div>
+        </div>
+        <div class="table-container">
+          <table class="lab-table">
+            <thead>
+              <tr>
+                <th>Medicamento</th>
+                <th>Dosis y Horario</th>
+                <th>Duración</th>
+                <th>Indicación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ELBRUS 1 gr</strong> (Sobres)</td>
+                <td>1 sobre a las 7 AM / 2 PM / 9 PM</td>
+                <td>4 días (hasta 18 Jun)</td>
+                <td>Disolver en agua</td>
+              </tr>
+              <tr>
+                <td><strong>DOLGENAL SL</strong> (Sublingual)</td>
+                <td>1 pastilla a las 8 AM y 8 PM</td>
+                <td>3 días (hasta 17 Jun)</td>
+                <td>Disolver bajo la lengua (no tragar)</td>
+              </tr>
+              <tr>
+                <td><strong>CEFALEXINA 250 mg / 5 ml</strong> (Jarabe)</td>
+                <td>2 cucharas a las 7 AM / 2 PM / 10 PM</td>
+                <td>7 días (hasta 21 Jun)</td>
+                <td>Tomar jarabe</td>
+              </tr>
+              <tr>
+                <td><strong>GASTRESS</strong> (Pastilla)</td>
+                <td>1 pastilla a las 8 AM y 8 PM</td>
+                <td>2 meses (hasta 15 Ago)</td>
+                <td>Triturar o cortar en 6-8 pedacitos</td>
+              </tr>
+              <tr>
+                <td><strong>ULCOZOL RAPID 20 mg</strong> (Sobres)</td>
+                <td>1 sobre a las 8 AM y 8 PM</td>
+                <td>3 meses (hasta 15 Sep)</td>
+                <td>Disolver en agua</td>
+              </tr>
+              <tr>
+                <td><strong>GASTRIL 1gr/5 ml</strong> (Jarabe)</td>
+                <td>1 cuchara cada 6 horas (5:30/11:30/17:30/23:30)</td>
+                <td>3 meses (hasta 15 Sep)</td>
+                <td>Estómago vacío (1h antes/después de comer)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
     </div>
 
     <!-- ============================================== -->
@@ -1824,38 +1740,57 @@
 
   <!-- JAVASCRIPT LOGIC -->
   <script>
-    const SURGERY_DATE = new Date("2026-06-15T08:00:00");
+    const SURGERY_DATE = new Date("2026-06-15T00:00:00");
+    let selectedDate = "2026-06-17";
+    let waterGlasses = 0;
 
     window.onload = function() {
       updateHeaderStatus();
-      loadMedStates();
-      loadWaterState();
       
-      // Auto-set diet selector based on actual date
-      const today = new Date();
-      const todayDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-      const surgeryDateOnly = new Date(SURGERY_DATE.getFullYear(), SURGERY_DATE.getMonth(), SURGERY_DATE.getDate());
+      // Default selected date to today if within range, otherwise June 17
+      const todayStr = getTodayDateKey();
+      const todayDate = new Date(todayStr + "T00:00:00");
+      const startDate = new Date("2026-06-15T00:00:00");
+      const endDate = new Date("2026-07-05T00:00:00");
       
-      const diffTime = todayDate - surgeryDateOnly;
-      const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
-
-      if (diffDays === 1) { // June 16 (Martes)
-        setDietDayMode('martes');
+      if (todayDate >= startDate && todayDate <= endDate) {
+        selectedDate = todayStr;
       } else {
-        setDietDayMode('completo');
+        selectedDate = "2026-06-17"; // fallback for simulator
       }
+      
+      generateDateStrip();
+      selectDate(selectedDate);
+      
+      // Center the active date card in view
+      setTimeout(() => {
+        const activeCard = document.getElementById(`date-card-${selectedDate}`);
+        if (activeCard) {
+          activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      }, 300);
     };
+
+    function getFormatKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getTodayDateKey() {
+      const today = new Date();
+      return getFormatKey(today);
+    }
 
     function updateHeaderStatus() {
       const today = new Date();
-      // Format current date
       const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
       document.getElementById('currentDateText').innerText = "Hoy: " + today.toLocaleDateString('es-EC', options);
 
-      // We normalize dates to ignore hours for day count calculation
+      // Diff count from surgery date
       const todayDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-      const surgeryDateOnly = new Date(SURGERY_DATE.getFullYear(), SURGERY_DATE.getMonth(), SURGERY_DATE.getDate());
-      
+      const surgeryDateOnly = new Date(2026, 5, 15); // June 15
       const diffTime = todayDate - surgeryDateOnly;
       const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
 
@@ -1868,28 +1803,193 @@
           statusMsg = `Faltan ${absDays} días para la cirugía`;
         }
       } else if (diffDays === 0) {
-        statusMsg = "¡DÍA DE LA CIRUGÍA!";
+        statusMsg = "¡DÍA DE LA CIRUGÍA! (Hospitalizado)";
       } else {
         statusMsg = `Día ${diffDays} de recuperación Post-Op`;
       }
       document.getElementById('countdownText').innerText = statusMsg;
     }
 
+    function generateDateStrip() {
+      const container = document.getElementById('dateStrip');
+      container.innerHTML = '';
+      
+      let tempDate = new Date(2026, 5, 15); // June 15, 2026
+      const endDate = new Date(2026, 6, 5); // July 5, 2026
+      
+      while (tempDate <= endDate) {
+        const dateStr = getFormatKey(tempDate);
+        const isToday = (dateStr === getTodayDateKey());
+        
+        const diffTime = tempDate - new Date(2026, 5, 15);
+        const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
+        
+        let recoveryLabel = "";
+        if (diffDays === 0) recoveryLabel = "Cirugía";
+        else recoveryLabel = `Día ${diffDays}`;
+        
+        const dayName = tempDate.toLocaleDateString('es-EC', { weekday: 'short' }).replace('.', '');
+        const dayNum = tempDate.getDate();
+        
+        let phaseBadge = "";
+        if (diffDays <= 7) phaseBadge = "Líq. F1";
+        else if (diffDays <= 14) phaseBadge = "Lic. F2";
+        else phaseBadge = "Blanda F3";
+        
+        const card = document.createElement('div');
+        card.className = `date-card ${isToday ? 'today' : ''} ${dateStr === selectedDate ? 'active' : ''}`;
+        card.onclick = () => selectDate(dateStr);
+        card.id = `date-card-${dateStr}`;
+        
+        card.innerHTML = `
+          <span class="date-day">${dayName}</span>
+          <span class="date-num">${dayNum}</span>
+          <span class="date-postop">${recoveryLabel}</span>
+          <span class="date-phase-dot">${phaseBadge}</span>
+        `;
+        container.appendChild(card);
+        
+        tempDate.setDate(tempDate.getDate() + 1);
+      }
+    }
+
+    function scrollDateStrip(direction) {
+      const strip = document.getElementById('dateStrip');
+      strip.scrollBy({ left: direction * 200, behavior: 'smooth' });
+    }
+
+    function selectDate(dateStr) {
+      // Remove active from previous
+      const prevActive = document.querySelector('.date-card.active');
+      if (prevActive) prevActive.classList.remove('active');
+      
+      selectedDate = dateStr;
+      
+      const newActive = document.getElementById(`date-card-${selectedDate}`);
+      if (newActive) newActive.classList.add('active');
+      
+      // Update Dashboard Info
+      const parsedDate = new Date(dateStr + "T00:00:00");
+      const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+      document.getElementById('dashboardDateTitle').innerText = parsedDate.toLocaleDateString('es-EC', options);
+      
+      const diffTime = parsedDate - new Date("2026-06-15T00:00:00");
+      const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
+      
+      const badge = document.getElementById('dashboardPostopBadge');
+      const phaseText = document.getElementById('dashboardPhaseText');
+      
+      if (diffDays === 0) {
+        badge.innerText = "Día Quirúrgico";
+        badge.className = "badge badge-high";
+        phaseText.innerText = "Hospitalización - Dieta de Ayuno Quirúrgico";
+      } else {
+        badge.innerText = `Día ${diffDays} Post-Op`;
+        badge.className = "badge badge-normal";
+        
+        if (diffDays <= 7) {
+          phaseText.innerHTML = `🥗 <strong>Fase 1: Líquidos Claros</strong> (Hasta el Lunes 22 de Junio) <br> <span style="font-size:0.82rem; color:var(--text-muted); font-weight:normal;">Límite de capacidad: 100 ml por toma. Ingesta lenta a sorbos muy pequeños con cuchara de bebé.</span>`;
+        } else if (diffDays <= 14) {
+          phaseText.innerHTML = `🥣 <strong>Fase 2: Dieta Licuada</strong> (Del Martes 23 al Lunes 29 de Junio) <br> <span style="font-size:0.82rem; color:var(--text-muted); font-weight:normal;">Alimentos licuados y cernidos sin grumos. Continúa límite de 100 ml por comida.</span>`;
+        } else {
+          phaseText.innerHTML = `🍽️ <strong>Fase 3: Dieta Blanda de Transición</strong> (A partir del Martes 30 de Junio) <br> <span style="font-size:0.82rem; color:var(--text-muted); font-weight:normal;">Retorno paulatino a sólidos blandos. ⚠️ Se reactiva la suplementación vitamínica.</span>`;
+        }
+      }
+      
+      // Render Medical Appointments
+      renderAppointment(dateStr);
+      
+      // Render Water Tracker
+      loadWaterStateForDate(dateStr);
+      
+      // Render Timeline
+      renderTimeline(dateStr);
+    }
+
+    function renderAppointment(dateStr) {
+      const container = document.getElementById('appointmentAlertContainer');
+      container.innerHTML = '';
+      
+      let appt = null;
+      if (dateStr === '2026-06-20') {
+        appt = { time: "12:00 PM", desc: "Cita de Control Médico postoperatorio (Viernes 20 de Junio)" };
+      } else if (dateStr === '2026-06-24') {
+        appt = { time: "15:30 PM", desc: "Cita de Control Médico postoperatorio (Miércoles 24 de Junio)" };
+      }
+      
+      if (appt) {
+        container.innerHTML = `
+          <div class="appointment-alert">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div>
+              <strong>📅 CITA MÉDICA HOY:</strong> ${appt.time} - ${appt.desc}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function loadWaterStateForDate(dateStr) {
+      const saved = localStorage.getItem('water_logged_' + dateStr);
+      waterGlasses = saved ? parseInt(saved) : 0;
+      
+      const grid = document.getElementById('waterGridContainer');
+      grid.innerHTML = '';
+      
+      for (let i = 1; i <= 10; i++) {
+        const activeClass = i <= waterGlasses ? 'active' : '';
+        grid.innerHTML += `
+          <button class="glass-btn ${activeClass}" onclick="toggleWaterGlass('${dateStr}', ${i})" id="glass_${i}">
+            <svg width="14" height="16" viewBox="0 0 24 24"><path d="M18 2H6L4 22h16L18 2Z"/></svg>${i}
+          </button>
+        `;
+      }
+      
+      updateWaterUI();
+    }
+
+    function toggleWaterGlass(dateStr, num) {
+      if (waterGlasses === num) {
+        waterGlasses = num - 1;
+      } else {
+        waterGlasses = num;
+      }
+      
+      localStorage.setItem('water_logged_' + dateStr, waterGlasses);
+      
+      // Update UI classes
+      for (let i = 1; i <= 10; i++) {
+        const btn = document.getElementById('glass_' + i);
+        if (btn) {
+          if (i <= waterGlasses) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        }
+      }
+      
+      updateWaterUI();
+    }
+
+    function updateWaterUI() {
+      document.getElementById('waterCounter').innerText = `${waterGlasses} / 10 Vasos`;
+      const fillPercentage = Math.min((waterGlasses / 10) * 100, 100);
+      document.getElementById('waterProgress').style.width = fillPercentage + '%';
+    }
+
     // TAB SWITCHER
     function switchTab(tabId, btnElement) {
-      // Hide all contents
       const contents = document.getElementsByClassName('tab-content');
       for (let content of contents) {
         content.classList.remove('active');
       }
 
-      // Remove active class from buttons
       const buttons = document.getElementsByClassName('tab-btn');
       for (let btn of buttons) {
         btn.classList.remove('active');
       }
 
-      // Show selected tab content
       document.getElementById(tabId).classList.add('active');
       btnElement.classList.add('active');
     }
@@ -1910,111 +2010,352 @@
       btnElement.classList.add('active');
     }
 
-    // MEDICAMENTOS LOGIC
-    function toggleMedCheckbox(medId) {
-      const checkbox = document.getElementById(medId);
-      checkbox.checked = !checkbox.checked;
-      saveMedState(medId);
-    }
-
-    function saveMedState(medId) {
-      const checkbox = document.getElementById(medId);
-      const card = document.getElementById('card_' + medId);
+    function renderTimeline(dateStr) {
+      const container = document.getElementById('timelineContainer');
+      container.innerHTML = '';
       
-      if (checkbox.checked) {
-        card.classList.add('checked');
-      } else {
-        card.classList.remove('checked');
+      const parsedDate = new Date(dateStr + "T00:00:00");
+      const diffTime = parsedDate - new Date("2026-06-15T00:00:00");
+      const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
+      
+      if (diffDays === 0) {
+        container.innerHTML = `
+          <div class="card" style="text-align: center; padding: 40px 20px; border-color: var(--primary);">
+            <span style="font-size: 3rem; display: block; margin-bottom: 16px;">🏥</span>
+            <h3 style="color: var(--secondary); margin-bottom: 8px; font-family: 'Outfit';">Día de la Cirugía</h3>
+            <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto; font-size: 0.95rem;">
+              Milton Fernando se encuentra hospitalizado para su intervención y monitoreo inmediato. El itinerario nutricional y la pauta de medicamentos en casa iniciarán el <strong>martes 16 de junio</strong> tras el alta médica.
+            </p>
+          </div>
+        `;
+        return;
       }
-
-      const dateKey = getTodayDateKey();
-      localStorage.setItem(medId + '_' + dateKey, checkbox.checked ? '1' : '0');
-    }
-
-    function loadMedStates() {
-      const dateKey = getTodayDateKey();
-      const medIds = ['med_omacor', 'med_recolmax'];
-
-      for (let medId of medIds) {
-        const checkbox = document.getElementById(medId);
-        const card = document.getElementById('card_' + medId);
-        if (!checkbox || !card) continue;
-        const saved = localStorage.getItem(medId + '_' + dateKey);
-
-        if (saved === '1') {
-          checkbox.checked = true;
-          card.classList.add('checked');
-        } else {
-          checkbox.checked = false;
-          card.classList.remove('checked');
+      
+      const rawSlots = [
+        {
+          time: "05:30 AM",
+          id: "0530",
+          items: [
+            { id: "gastril_0530", type: "medicine", label: "Gastril 1gr/5 ml (Jarabe)", meta: "1 cuchara (estómago vacío - tomar 1h antes del desayuno)", icon: "💊" }
+          ]
+        },
+        {
+          time: "07:00 AM",
+          id: "0700",
+          items: [
+            { id: "elbrus_0700", type: "medicine", label: "Elbrus 1 gr (Sobre)", meta: "1 sobre disuelto en agua", icon: "💊", expiresDays: 4 },
+            { id: "cefalexina_0700", type: "medicine", label: "Cefalexina 250 mg / 5 ml (Jarabe)", meta: "2 cucharas", icon: "💊", expiresDays: 7 },
+            { id: "desayuno_0700", type: "diet", label: "Desayuno", meta: "", icon: "🍲" }
+          ]
+        },
+        {
+          time: "08:00 AM",
+          id: "0800",
+          items: [
+            { id: "ulcozol_0800", type: "medicine", label: "Ulcozol Rapid 20 mg (Sobre)", meta: "1 sobre disuelto en agua", icon: "💊" },
+            { id: "dolgenal_0800", type: "medicine", label: "Dolgenal SL (Pastilla Sublingual)", meta: "1 pastilla disuelta bajo la lengua (NO tragar)", icon: "💊", expiresDays: 3 },
+            { id: "gastress_0800", type: "medicine", label: "Gastress (Pastilla)", meta: "1 pastilla triturada o cortada en 6 u 8 pedacitos", icon: "💊" },
+            { id: "vit_biotina_0800", type: "medicine", label: "Biotina + Calcio + Magnesio + Zinc (AM)", meta: "1 tableta triturada (Retomado a los 15 días post-op)", icon: "💊", requiresPostopDays: 15 },
+            { id: "vit_folico_0800", type: "medicine", label: "Ácido Fólico 5 mg (AM)", meta: "1 tableta triturada (Retomado a los 15 días post-op)", icon: "💊", requiresPostopDays: 15 },
+            { id: "te_0800", type: "diet", label: "Té/Infusión", meta: "Té de menta o manzanilla tibio (máx. 100 ml) con 2-3 gotas de Stevia o Splenda", icon: "🍲" }
+          ]
+        },
+        {
+          time: "09:30 AM",
+          id: "0930",
+          items: [
+            { id: "vit_omega_0930", type: "medicine", label: "Omega (Suplemento)", meta: "1 cápsula (Retomado a los 15 días post-op)", icon: "💊", requiresPostopDays: 15 },
+            { id: "vit_vitc_0930", type: "medicine", label: "Vitamina C en Polvo", meta: "1 dosis disuelta en agua (Retomado a los 15 días post-op)", icon: "💊", requiresPostopDays: 15 },
+            { id: "colacion_0930", type: "diet", label: "Colación Mañana", meta: "", icon: "🍲" }
+          ]
+        },
+        {
+          time: "11:30 AM",
+          id: "1130",
+          items: [
+            { id: "gastril_1130", type: "medicine", label: "Gastril 1gr/5 ml (Jarabe)", meta: "1 cuchara (estómago vacío - tomar 1h antes del almuerzo)", icon: "💊" }
+          ]
+        },
+        {
+          time: "12:30 PM",
+          id: "1230",
+          items: [
+            { id: "almuerzo_1230", type: "diet", label: "Almuerzo", meta: "", icon: "🍲" }
+          ]
+        },
+        {
+          time: "14:00 PM",
+          id: "1400",
+          items: [
+            { id: "elbrus_1400", type: "medicine", label: "Elbrus 1 gr (Sobre)", meta: "1 sobre disuelto en agua", icon: "💊", expiresDays: 4 },
+            { id: "cefalexina_1400", type: "medicine", label: "Cefalexina 250 mg / 5 ml (Jarabe)", meta: "2 cucharas", icon: "💊", expiresDays: 7 },
+            { id: "colacion_1400", type: "diet", label: "Colación Tarde", meta: "", icon: "🍲" }
+          ]
+        },
+        {
+          time: "16:00 PM",
+          id: "1600",
+          items: [
+            { id: "proteina_1600", type: "diet", label: "Proteína WHEY", meta: "Tomar MUY DESPACIO (demorar entre 30 a 45 minutos), a sorbos pequeños. Máx 100 ml. Prohibido sorbete.", icon: "🍲" }
+          ]
+        },
+        {
+          time: "17:30 PM",
+          id: "1730",
+          items: [
+            { id: "gastril_1730", type: "medicine", label: "Gastril 1gr/5 ml (Jarabe)", meta: "1 cuchara (estómago vacío - tomar 1h antes/después del almuerzo o colación)", icon: "💊" }
+          ]
+        },
+        {
+          time: "18:30 PM",
+          id: "1830",
+          items: [
+            { id: "colacion_1830", type: "diet", label: "Colación Noche", meta: "", icon: "🍲" }
+          ]
+        },
+        {
+          time: "20:00 PM",
+          id: "2000",
+          items: [
+            { id: "ulcozol_2000", type: "medicine", label: "Ulcozol Rapid 20 mg (Sobre)", meta: "1 sobre disuelto en agua", icon: "💊" },
+            { id: "dolgenal_2000", type: "medicine", label: "Dolgenal SL (Pastilla Sublingual)", meta: "1 pastilla disuelta bajo la lengua (NO tragar)", icon: "💊", expiresDays: 3 },
+            { id: "gastress_2000", type: "medicine", label: "Gastress (Pastilla)", meta: "1 pastilla triturada o cortada en 6 u 8 pedacitos", icon: "💊" },
+            { id: "vit_biotina_2000", type: "medicine", label: "Biotina + Calcio + Magnesio + Zinc (PM)", meta: "1 tableta triturada (Retomado a los 15 días post-op)", icon: "💊", requiresPostopDays: 15 },
+            { id: "vit_folico_2000", type: "medicine", label: "Ácido Fólico 5 mg (PM)", meta: "1 tableta triturada (Retomado a los 15 días post-op)", icon: "💊", requiresPostopDays: 15 },
+            { id: "cena_2000", type: "diet", label: "Cena", meta: "", icon: "🍲" }
+          ]
+        },
+        {
+          time: "21:00 PM",
+          id: "2100",
+          items: [
+            { id: "elbrus_2100", type: "medicine", label: "Elbrus 1 gr (Sobre)", meta: "1 sobre disuelto en agua", icon: "💊", expiresDays: 4 }
+          ]
+        },
+        {
+          time: "22:00 PM",
+          id: "2200",
+          items: [
+            { id: "cefalexina_2200", type: "medicine", label: "Cefalexina 250 mg / 5 ml (Jarabe)", meta: "2 cucharas", icon: "💊", expiresDays: 7 }
+          ]
+        },
+        {
+          time: "23:30 PM",
+          id: "2330",
+          items: [
+            { id: "gastril_2330", type: "medicine", label: "Gastril 1gr/5 ml (Jarabe)", meta: "1 cuchara (estómago vacío)", icon: "💊" }
+          ]
         }
-      }
-    }
-
-    // DIETA LOGIC
-    function setDietDayMode(mode) {
-      document.getElementById('btnDietMartes').classList.toggle('active', mode === 'martes');
-      document.getElementById('btnDietCompleto').classList.toggle('active', mode === 'completo');
-
-      const morningIds = ['diet_item_07am', 'diet_item_08am', 'diet_item_09am', 'diet_item_11am'];
+      ];
       
-      for (let id of morningIds) {
-        const element = document.getElementById(id);
-        if (element) {
-          if (mode === 'martes') {
-            element.classList.add('hospital-na');
-          } else {
-            element.classList.remove('hospital-na');
+      const processedSlots = [];
+      
+      for (let slot of rawSlots) {
+        let filteredItems = [];
+        
+        for (let item of slot.items) {
+          // Check expiration
+          if (item.expiresDays && diffDays >= item.expiresDays) {
+            continue; // medicine has completed its course and expired
           }
+          // Check start requirement for vitamins
+          if (item.requiresPostopDays && diffDays < item.requiresPostopDays) {
+            continue; // not yet active
+          }
+          // On Surgery day + 1 (June 16), Gastril starts at 12:00 PM. No Gastril should show before.
+          if (dateStr === "2026-06-16" && item.id.startsWith("gastril_") && ["0530", "1130"].includes(slot.id)) {
+            continue; // Skip Gastril before noon on discharge day
+          }
+          
+          // Populate diet details based on selected date phase
+          if (item.type === "diet") {
+            if (item.id === "desayuno_0700") {
+              if (diffDays <= 7) { // Fase 1
+                item.label = "Desayuno: Yogurt Griego Licuado";
+                item.meta = "Máx. 100 ml. Batir vigorosamente con cucharilla para licuar su consistencia. Cuchara de bebé. Sin sorbete.";
+              } else if (diffDays <= 14) { // Fase 2
+                item.label = "Desayuno: Yogurt Licuado con Papaya/Guineo";
+                item.meta = "Máx. 100 ml. Licuado puro y cernido fino en colador. Cuchara de bebé. Sin sorbete.";
+              } else { // Fase 3
+                item.label = "Desayuno: Dieta Blanda de Transición";
+                item.meta = "Máx. 100 ml. Yogurt batido o papilla suave. Cuchara de bebé.";
+              }
+            } else if (item.id === "te_0800") {
+              item.meta = "Té de menta o manzanilla tibio (máx. 100 ml) con 2-3 gotas de edulcorante. Cuchara de bebé.";
+            } else if (item.id === "colacion_0930") {
+              if (diffDays <= 7) {
+                item.label = "Colación: Jugo de Frutas Cernido (Doble)";
+                item.meta = "Máx. 100 ml. Jugo de tomate de árbol/zanahoria o manzana, cernido dos veces (completamente traslúcido). Cuchara de bebé.";
+              } else if (diffDays <= 14) {
+                item.label = "Colación: Yogurt Licuado o Avena Licuada";
+                item.meta = "Máx. 100 ml. Avena licuada y cernida muy fina. Cuchara de bebé.";
+              } else {
+                item.label = "Colación: Puré de Frutas Cocidas";
+                item.meta = "Máx. 100 ml. Manzana o pera cocida y triturada como papilla fina.";
+              }
+            } else if (item.id === "almuerzo_1230") {
+              if (diffDays <= 7) {
+                item.label = "Almuerzo: Caldo Desgrasado Cernido";
+                item.meta = "Máx. 100 ml. Solo el agua limpia de caldo de pollo, pescado o res cernida con colador fino. Cuchara de bebé.";
+              } else if (diffDays <= 14) {
+                item.label = "Almuerzo: Sopa Licuada y Cernida";
+                item.meta = "Máx. 100 ml. Sopita licuada de pollo con papa, zapallo y vainitas, obligatoriamente cernida. Cuchara de bebé.";
+              } else {
+                item.label = "Almuerzo: Papilla Suave con Proteína Licuada";
+                item.meta = "Máx. 100 ml. Puré muy suave o sopa espesa tamizada. Cuchara de bebé.";
+              }
+            } else if (item.id === "colacion_1400") {
+              if (diffDays <= 7) {
+                item.label = "Colación: Gelatina Light o Jugo Cernido";
+                item.meta = "Máx. 100 ml. Gelatina light tibia/ambiente o jugo cernido. Cuchara de bebé.";
+              } else if (diffDays <= 14) {
+                item.label = "Colación: Yogurt Licuado o Avena Colada";
+                item.meta = "Máx. 100 ml. Licuado fino y colado. Cuchara de bebé.";
+              } else {
+                item.label = "Colación: Gelatina Light o Puré";
+                item.meta = "Máx. 100 ml. Gelatina light o puré de frutas.";
+              }
+            } else if (item.id === "colacion_1830") {
+              if (diffDays <= 7) {
+                item.label = "Colación: Suero Oral o Gelatina Light";
+                item.meta = "Máx. 100 ml. Hidratación constante a sorbos muy pequeños. Cuchara de bebé.";
+              } else if (diffDays <= 14) {
+                item.label = "Colación: Yogurt Licuado con Papaya/Guineo";
+                item.meta = "Máx. 100 ml. Licuado y cernido fino sin residuos. Cuchara de bebé.";
+              } else {
+                item.label = "Colación: Suero Oral o Gelatina";
+                item.meta = "Máx. 100 ml.";
+              }
+            } else if (item.id === "cena_2000") {
+              if (diffDays <= 7) {
+                item.label = "Cena: Yogurt Griego Descremado";
+                item.meta = "Máx. 100 ml. Batir vigorosamente en la taza para licuar consistencia. Cuchara de bebé. Sin sorbete.";
+              } else if (diffDays <= 14) {
+                item.label = "Cena: Sopa Licuada y Cernida (Almuerzo)";
+                item.meta = "Máx. 100 ml. Sopa del almuerzo licuada y colada. Cuchara de bebé. Sin sorbete.";
+              } else {
+                item.label = "Cena: Papilla Suave o Caldo Espeso";
+                item.meta = "Máx. 100 ml. Cuchara de bebé.";
+              }
+            }
+          }
+          
+          filteredItems.push(item);
+        }
+        
+        // Define N/A for June 16 morning hours (Alta intrahospitalaria)
+        let isNa = false;
+        let naReason = "";
+        if (dateStr === "2026-06-16" && ["0530", "0700", "0800", "0930", "1130"].includes(slot.id)) {
+          isNa = true;
+          naReason = "En Hospital / Alta médica al mediodía";
+        }
+        
+        // If slot has active items, add it
+        if (filteredItems.length > 0) {
+          processedSlots.push({
+            time: slot.time,
+            id: slot.id,
+            isNa: isNa,
+            naReason: naReason,
+            items: filteredItems
+          });
         }
       }
-    }
-
-    // WATER TRACKER LOGIC
-    let waterGlasses = 0;
-    function toggleWaterGlass(num) {
-      const glassBtn = document.getElementById('glass_' + num);
       
-      if (glassBtn.classList.contains('active') && (num === waterGlasses)) {
-        waterGlasses = num - 1;
+      // Render timeline HTML
+      processedSlots.forEach(slot => {
+        const itemCardClass = slot.isNa ? 'hospital-na' : '';
+        
+        // Check if all items in the slot are checked
+        let slotCompleted = true;
+        let itemsHtml = '';
+        
+        slot.items.forEach(item => {
+          const checkedKey = `check_${dateStr}_${item.id}`;
+          const isChecked = localStorage.getItem(checkedKey) === '1';
+          if (!isChecked && !slot.isNa) {
+            slotCompleted = false;
+          }
+          
+          const disabledAttr = slot.isNa ? 'disabled' : '';
+          const checkedAttr = isChecked ? 'checked' : '';
+          
+          itemsHtml += `
+            <div class="checklist-item" onclick="if (!${slot.isNa}) toggleChecklistItem('${dateStr}', '${item.id}', '${slot.id}')">
+              <div class="checklist-checkbox-container">
+                <input type="checkbox" class="checklist-checkbox" id="chk_${dateStr}_${item.id}" ${checkedAttr} ${disabledAttr} onclick="event.stopPropagation(); toggleChecklistItem('${dateStr}', '${item.id}', '${slot.id}')">
+              </div>
+              <div class="checklist-content">
+                <div class="checklist-label">
+                  <span class="checklist-icon">${item.icon}</span>
+                  <span>${item.label}</span>
+                </div>
+                <div class="checklist-meta">${item.meta}</div>
+              </div>
+            </div>
+          `;
+        });
+        
+        const completedClass = slotCompleted && !slot.isNa ? 'completed' : '';
+        const statusText = slot.isNa ? slot.naReason : (slotCompleted ? 'Completado' : 'Pendiente');
+        
+        const itemHtml = `
+          <div class="timeline-item ${completedClass} ${itemCardClass}" id="timeline_slot_${slot.id}">
+            <div class="timeline-header">
+              <span class="timeline-time-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                ${slot.time}
+              </span>
+              <span class="timeline-status" id="status_text_${slot.id}">${statusText}</span>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-checklist">
+                ${itemsHtml}
+              </div>
+            </div>
+          </div>
+        `;
+        
+        container.innerHTML += itemHtml;
+      });
+    }
+
+    function toggleChecklistItem(dateStr, itemId, slotId) {
+      const checkbox = document.getElementById(`chk_${dateStr}_${itemId}`);
+      if (!checkbox) return;
+      
+      // If triggered by parent div, toggle value
+      if (event && event.currentTarget && event.currentTarget.tagName === 'DIV' && event.target.tagName !== 'INPUT') {
+        checkbox.checked = !checkbox.checked;
+      }
+      
+      const checkedKey = `check_${dateStr}_${itemId}`;
+      localStorage.setItem(checkedKey, checkbox.checked ? '1' : '0');
+      
+      // Re-evaluate if entire slot is completed
+      evaluateSlotCompletion(dateStr, slotId);
+    }
+
+    function evaluateSlotCompletion(dateStr, slotId) {
+      const slotElement = document.getElementById(`timeline_slot_${slotId}`);
+      if (!slotElement) return;
+      
+      const checkboxes = slotElement.querySelectorAll('.checklist-checkbox');
+      let allChecked = true;
+      checkboxes.forEach(chk => {
+        if (!chk.checked) allChecked = false;
+      });
+      
+      const statusText = slotElement.querySelector(`.timeline-status`);
+      
+      if (allChecked) {
+        slotElement.classList.add('completed');
+        if (statusText) statusText.innerText = 'Completado';
       } else {
-        waterGlasses = num;
+        slotElement.classList.remove('completed');
+        if (statusText) statusText.innerText = 'Pendiente';
       }
-
-      updateWaterUI();
-      saveWaterState();
-    }
-
-    function updateWaterUI() {
-      for (let i = 1; i <= 10; i++) {
-        const btn = document.getElementById('glass_' + i);
-        if (i <= waterGlasses) {
-          btn.classList.add('active');
-        } else {
-          btn.classList.remove('active');
-        }
-      }
-
-      document.getElementById('waterCounter').innerText = `${waterGlasses} / 10 Vasos`;
-      const fillPercentage = Math.min((waterGlasses / 10) * 100, 100);
-      document.getElementById('waterProgress').style.width = fillPercentage + '%';
-    }
-
-    function saveWaterState() {
-      const dateKey = getTodayDateKey();
-      localStorage.setItem('water_logged_' + dateKey, waterGlasses);
-    }
-
-    function loadWaterState() {
-      const dateKey = getTodayDateKey();
-      const saved = localStorage.getItem('water_logged_' + dateKey);
-      waterGlasses = saved ? parseInt(saved) : 0;
-      updateWaterUI();
-    }
-
-    function getTodayDateKey() {
-      const today = new Date();
-      return today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
     }
   </script>
 </body>
